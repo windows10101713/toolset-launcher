@@ -325,6 +325,87 @@ body.light small{color:#667}
   <div class="mid" id="ccout" style="font-family:monospace"></div>
 </section>
 
+<section id="pick">
+  <div class="row">카드 수 <input type="number" id="pkn" value="8" min="2" max="40"> 당첨 수 <input type="number" id="pkw" value="1" min="1"> <button class="btn" id="pkgo">새로 섞기</button></div>
+  <div class="mid" id="pkmsg"></div>
+  <div class="chips2" id="pkgrid"></div>
+</section>
+
+<section id="nick">
+  <div class="mid" id="nkres" style="line-height:2"></div>
+  <button class="btn" id="nkgo">닉네임 생성</button>
+</section>
+
+<section id="counter">
+  <div class="row"><input type="text" id="kcname" placeholder="카운터 이름" style="width:200px"><button class="btn" id="kcadd">추가</button></div>
+  <div id="kclist"></div>
+</section>
+
+<section id="memory">
+  <div class="mid" id="mrstat"></div>
+  <div id="mrgrid" style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:360px;margin:0 auto"></div>
+  <div class="row"><button class="btn" id="mrnew">새 게임</button></div>
+  <small id="mrbest"></small>
+</section>
+
+<section id="ttt">
+  <div class="mid" id="ttmsg">당신은 ❌ 입니다</div>
+  <div id="ttgrid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:300px;margin:0 auto"></div>
+  <div class="row"><button class="btn" id="ttnew">새 게임</button></div>
+  <small id="ttscore"></small>
+</section>
+
+<section id="balance">
+  <div class="mid" id="blq">버튼을 눌러 질문을 받아보세요</div>
+  <div class="row"><button class="btn" id="bla" style="min-width:140px;display:none"></button><button class="btn red" id="blb" style="min-width:140px;display:none"></button></div>
+  <button class="btn sub" id="blgo">다음 질문</button>
+  <div class="mid" id="blres"></div>
+</section>
+
+<section id="loan">
+  <div class="row"><select id="lotype"><option value="loan">대출 (원리금균등)</option><option value="dep">예금 (단리 vs 월복리)</option></select></div>
+  <div class="row">원금 <input type="number" id="loamt" value="10000000" style="width:140px"> 연이율 % <input type="number" id="lorate" value="4" step="any"> 기간(년) <input type="number" id="loyr" value="3" step="any"></div>
+  <div class="mid" id="lores"></div>
+</section>
+
+<section id="fx">
+  <textarea id="fxrates" rows="5" placeholder="환율: 통화 원화가격 (한 줄에 하나)">USD 1400
+EUR 1500
+JPY 9.2
+CNY 195
+GBP 1750</textarea>
+  <small>환율은 직접 입력하는 값입니다 (1단위 = 원화). 실시간 환율이 아닙니다.</small>
+  <div class="row"><input type="number" id="fxamt" value="100" step="any" style="width:130px"><select id="fxfrom"></select> → <select id="fxto"></select></div>
+  <div class="big" id="fxres" style="font-size:2rem"></div>
+</section>
+
+<section id="adddate">
+  <div class="row">기준일 <input type="date" id="ad1"> <input type="number" id="adn" value="100" style="width:100px"> 일 후/전(음수)</div>
+  <div class="big" id="adres" style="font-size:1.6rem"></div>
+</section>
+
+<section id="regex">
+  <div class="row"><input type="text" id="rxp" placeholder="정규식 패턴 예: \d+" style="width:60%"><input type="text" id="rxf" value="g" style="width:70px" placeholder="flags"></div>
+  <textarea id="rxt" rows="5" placeholder="테스트할 텍스트"></textarea>
+  <div class="mid" id="rxres" style="text-align:left;font-family:monospace;font-size:1rem"></div>
+</section>
+
+<section id="hash">
+  <textarea id="hhin" rows="4" placeholder="해시할 텍스트"></textarea>
+  <div id="hhres" class="mid" style="font-family:monospace;font-size:.85rem;word-break:break-all;text-align:left"></div>
+</section>
+
+<section id="epoch">
+  <div class="row"><input type="text" id="epin" placeholder="타임스탬프 또는 날짜 (2025-01-01 12:00)" style="width:70%"><button class="btn sub" id="epnow">지금</button></div>
+  <div class="mid" id="epres" style="font-family:monospace;font-size:1.1rem"></div>
+</section>
+
+<section id="morse">
+  <textarea id="moin" rows="3" placeholder="텍스트(영문·숫자) 또는 모스부호(. - / 구분)"></textarea>
+  <div class="row"><button class="btn" id="moenc">→ 모스부호</button><button class="btn sub" id="modec">→ 텍스트</button></div>
+  <div class="mid" id="moout" style="font-family:monospace"></div>
+</section>
+
 </main>
 <script>
 const $=id=>document.getElementById(id);
@@ -344,9 +425,13 @@ const tabs=[["roulette","🎡 룰렛","roulette spin 돌림판 추첨"],["dice",
 ["react","⚡ 반응속도","reaction 반응 속도 게임"],["clock","🌏 세계 시계","world clock 세계 시계 시간 타임존"],["text","✍️ 텍스트 변환","text base64 url json 대문자 소문자 인코딩 변환"],["base","💻 진법 변환","base binary hex 진법 2진수 16진수"],["uuid","🆔 UUID","uuid guid 랜덤 아이디"],
 ["timer","⏱ 타이머","timer stopwatch 타이머 스톱워치 랩"],["menu","🍱 메뉴 추천","menu food 메뉴 추천 점심 저녁 뭐먹지"],["typing","⌨️ 타자 연습","typing 타자 속도 연습 타수"],["mental","🧠 암산 퀴즈","math quiz 암산 퀴즈 수학 계산 게임"],
 ["percent","％ 퍼센트","percent 퍼센트 비율 할인 증가 감소"],["breath","🌬️ 호흡 가이드","breath 호흡 명상 4-7-8 휴식"],["baseball","⚾ 숫자 야구","baseball 숫자 야구 게임 스트라이크"],["cconv","🌈 색상 변환","color hex rgb hsl 색상 변환 컬러"],
+["pick","🎴 제비뽑기","pick card 제비뽑기 카드 당첨 뽑기 꽝"],["nick","🏷️ 닉네임","nickname 닉네임 이름 생성 랜덤"],["counter","🔘 카운터","counter 카운터 횟수 세기 탭"],["memory","🧩 짝맞추기","memory 짝맞추기 카드 게임 기억력"],
+["ttt","⭕ 틱택토","tictactoe 틱택토 오목 게임 삼목"],["balance","⚖️ 밸런스 게임","balance 밸런스 게임 선택 질문 vs"],["loan","🏦 이자 계산","loan interest 이자 대출 예금 적금 금리"],["fx","💱 환율","exchange 환율 달러 엔 유로 환전"],
+["adddate","➕ 날짜 더하기","date add 날짜 더하기 며칠 후 100일 기념일"],["regex","🔍 정규식","regex 정규식 패턴 테스트"],["hash","#️⃣ 해시","hash sha 해시 sha256 암호"],["epoch","🕰️ 타임스탬프","epoch unix timestamp 타임스탬프 유닉스 시간"],["morse","📡 모스부호","morse 모스 부호 변환"],
 ["memo","📝 메모","memo 메모 저장 노트"],["history","🕘 기록","history 기록 저장 로그 백업"]];
 const catOf={};
 [["🎯 추첨",["roulette","dice","coin","number","lotto","team","order","ladder","card","ball","menu"]],["🎮 게임",["rps","react","typing","mental","baseball"]],["🧮 계산",["calc","unit","dutch","bmi","dates","percent","base"]],["🏠 생활",["pomo","timer","todo","clock","dday","score","memo","breath"]],["🛠 텍스트·개발",["pw","color","cconv","count","text","uuid"]],["🕘 기록",["history"]]].forEach(([c,l])=>l.forEach(i=>catOf[i]=c));
+[["🎯 추첨",["pick","nick"]],["🎮 게임",["memory","ttt","balance"]],["🧮 계산",["loan","fx","adddate"]],["🏠 생활",["counter"]],["🛠 텍스트·개발",["regex","hash","epoch","morse"]]].forEach(([c,l])=>l.forEach(i=>catOf[i]=c));
 let favs=store.get("favs",[]),recent=store.get("recent",[]),chip="전체";
 function renderChips(){
   const cs=["전체","★ 즐겨찾기","🕑 최근",...new Set(Object.values(catOf))];
@@ -828,6 +913,151 @@ function cc(src){
 }
 $("cctext").addEventListener("input",()=>cc());
 $("ccpick").addEventListener("input",()=>{$("cctext").value=$("ccpick").value;$("cctext").dispatchEvent(new Event("input"))});cc();
+
+// 제비뽑기
+function pick(){
+  const n=Math.min(Math.max(+$("pkn").value||2,2),40),w=Math.min(Math.max(+$("pkw").value||1,1),n-1);
+  const win=new Set(shuffle([...Array(n).keys()]).slice(0,w));let left=n,found=0;
+  $("pkmsg").textContent=`카드 ${n}장 중 당첨 ${w}장`;$("pkgrid").innerHTML="";
+  for(let i=0;i<n;i++){const b=document.createElement("button");b.className="btn sub";b.style.cssText="width:64px;height:84px;font-size:1.6rem";b.textContent="?";
+    b.onclick=()=>{b.disabled=true;left--;const ok=win.has(i);b.textContent=ok?"🎉":"꽝";b.style.background=ok?"#27ae60":"#555";if(ok){found++;log("제비뽑기",`${i+1}번 카드 당첨`)}$("pkmsg").textContent=`당첨 ${found}/${w} · 남은 카드 ${left}장`};
+    $("pkgrid").append(b)}
+}
+$("pkgo").onclick=pick;pick();
+
+// 닉네임
+const nkA=["용감한","졸린","배고픈","행복한","수상한","빛나는","느긋한","엉뚱한","날쌘","조용한","반짝이는","심심한","씩씩한","귀여운","시크한"];
+const nkN=["고양이","판다","호랑이","펭귄","토끼","여우","수달","문어","오리","고래","다람쥐","거북이","부엉이","강아지","햄스터"];
+$("nkgo").onclick=()=>{const l=Array.from({length:6},()=>nkA[rnd(nkA.length)]+nkN[rnd(nkN.length)]+(rnd(2)?rnd(100):""));$("nkres").innerHTML=l.map(esc).join("<br>");log("닉네임",l.join(", "))};
+
+// 카운터
+let kc=store.get("kc",[]);
+function kcRender(){
+  store.set("kc",kc);
+  $("kclist").innerHTML=kc.map((p,i)=>`<div class="item"><b>${esc(p.n)}</b><span><button class="btn sub" data-i="${i}" data-d="-1">−</button> <b style="font-size:1.6rem">${p.c}</b> <button class="btn" data-i="${i}" data-d="1">＋</button> <button class="btn sub" data-i="${i}" data-d="r">0</button> <button class="btn red" data-i="${i}" data-d="x">✕</button></span></div>`).join("");
+}
+$("kclist").onclick=e=>{const b=e.target.closest("button");if(!b)return;const i=+b.dataset.i,d=b.dataset.d;d==="x"?kc.splice(i,1):d==="r"?kc[i].c=0:kc[i].c+=+d;kcRender()};
+$("kcadd").onclick=()=>{const n=$("kcname").value.trim();if(!n)return;kc.push({n,c:0});$("kcname").value="";$("kcname").dispatchEvent(new Event("input"));kcRender()};
+$("kcname").addEventListener("keydown",e=>{if(e.key==="Enter")$("kcadd").click()});kcRender();
+
+// 짝맞추기
+let mr={};
+function mrNew(){
+  const em=shuffle(["🍎","🍌","🍇","🍓","🍉","🍒","🥝","🍑"]),deck=shuffle([...em,...em]);
+  mr={deck,open:[],done:new Set(),moves:0,lock:false};$("mrgrid").innerHTML="";
+  deck.forEach((e,i)=>{const b=document.createElement("button");b.className="btn sub";b.style.cssText="height:76px;font-size:2rem";b.textContent="❔";b.onclick=()=>mrFlip(i,b);$("mrgrid").append(b)});
+  $("mrstat").textContent="이동 0회";const bs=store.get("mrbest",0);$("mrbest").textContent=bs?`최소 이동: ${bs}회`:"";
+}
+function mrFlip(i,b){
+  if(mr.lock||mr.done.has(i)||mr.open.includes(i))return;
+  b.textContent=mr.deck[i];mr.open.push(i);
+  if(mr.open.length<2)return;
+  mr.moves++;$("mrstat").textContent=`이동 ${mr.moves}회`;
+  const [a,c]=mr.open,bs=$("mrgrid").children;
+  if(mr.deck[a]===mr.deck[c]){mr.done.add(a);mr.done.add(c);mr.open=[];[a,c].forEach(k=>bs[k].style.background="#27ae60");
+    if(mr.done.size===16){$("mrstat").textContent=`🎉 ${mr.moves}번 만에 완료!`;log("짝맞추기",mr.moves+"회");const best=store.get("mrbest",0);if(!best||mr.moves<best)store.set("mrbest",mr.moves)}}
+  else{mr.lock=true;setTimeout(()=>{bs[a].textContent=bs[c].textContent="❔";mr.open=[];mr.lock=false},700)}
+}
+$("mrnew").onclick=mrNew;mrNew();
+
+// 틱택토
+let tt=[],ttOver=false,ttSc=store.get("ttsc",[0,0,0]);
+const lines3=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+const ttWin=b=>{for(const[l,m,n]of lines3)if(b[l]&&b[l]===b[m]&&b[l]===b[n])return b[l];return b.every(Boolean)?"draw":null};
+function ttDraw(){[...$("ttgrid").children].forEach((b,i)=>b.textContent=tt[i]==="X"?"❌":tt[i]==="O"?"⭕":"");$("ttscore").textContent=`승 ${ttSc[0]} / 무 ${ttSc[1]} / 패 ${ttSc[2]}`}
+function ttEnd(r){ttOver=true;const i=r==="X"?0:r==="draw"?1:2;ttSc[i]++;store.set("ttsc",ttSc);$("ttmsg").textContent=r==="X"?"🎉 이겼어요!":r==="draw"?"비겼어요":"😢 졌어요";log("틱택토",$("ttmsg").textContent);ttDraw()}
+function ttAI(){
+  const free=[...Array(9).keys()].filter(i=>!tt[i]);
+  const tryMark=m=>free.find(i=>{const b=[...tt];b[i]=m;return ttWin(b)===m});
+  const mv=tryMark("O")??tryMark("X")??(!tt[4]?4:null)??shuffle(free.filter(i=>[0,2,6,8].includes(i)))[0]??shuffle(free)[0];
+  tt[mv]="O";
+}
+function ttNew(){tt=Array(9).fill("");ttOver=false;$("ttmsg").textContent="당신은 ❌ 입니다";ttDraw()}
+for(let i=0;i<9;i++){const b=document.createElement("button");b.className="btn sub";b.style.cssText="height:90px;font-size:2.2rem";
+  b.onclick=()=>{if(ttOver||tt[i])return;tt[i]="X";let r=ttWin(tt);if(!r){ttAI();r=ttWin(tt)}ttDraw();if(r)ttEnd(r)};$("ttgrid").append(b)}
+$("ttnew").onclick=ttNew;ttNew();
+
+// 밸런스 게임
+const bal=[["평생 라면만 먹기","평생 치킨만 먹기"],["과거로 가기","미래로 가기"],["투명인간 되기","하늘 날기"],["월급 2배, 야근 매일","월급 그대로, 칼퇴"],["여름만 계속","겨울만 계속"],["친구 100명 얻기","진짜 친구 1명 얻기"],["아침형 인간","저녁형 인간"],["평생 핸드폰 없이","평생 인터넷 없이"],["짜장면","짬뽕"],["민트초코","파인애플 피자"],["하루 3시간 수면, 건강 유지","하루 12시간 수면"],["동물 말 알아듣기","외국어 전부 알아듣기"],["먹고 싶은 것 다 먹어도 살 안 찜","자도 피곤하지 않음"],["바다 여행","산 여행"]];
+let balCur=null,balStat=store.get("balstat",{});
+function balNext(){balCur=bal[rnd(bal.length)];$("blq").textContent="둘 중 하나만 고른다면?";$("bla").style.display=$("blb").style.display="";$("bla").textContent="A. "+balCur[0];$("blb").textContent="B. "+balCur[1];$("blres").textContent=""}
+const balPick=k=>{if(!balCur)return;const key=balCur.join("|");balStat[key]=balStat[key]||[0,0];balStat[key][k]++;store.set("balstat",balStat);const[a,b]=balStat[key];$("blres").textContent=`내 선택 기록 — A ${a}회 / B ${b}회`;log("밸런스",`${balCur[k]} (vs ${balCur[1-k]})`)};
+$("bla").onclick=()=>balPick(0);$("blb").onclick=()=>balPick(1);$("blgo").onclick=balNext;
+
+// 이자 계산
+function loan(){
+  const P=+$("loamt").value,r=+$("lorate").value/100,y=+$("loyr").value,f=n=>Math.round(n).toLocaleString();
+  if(!P||!y){$("lores").textContent="";return}
+  if($("lotype").value==="loan"){
+    const m=r/12,N=Math.round(y*12),pay=m?P*m/(1-Math.pow(1+m,-N)):P/N;
+    $("lores").innerHTML=`월 상환액 <b>${f(pay)}</b>원<br>총 상환액 ${f(pay*N)}원<br>총 이자 ${f(pay*N-P)}원`;
+  }else{
+    const s=P*(1+r*y),c=P*Math.pow(1+r/12,12*y);
+    $("lores").innerHTML=`단리 만기 <b>${f(s)}</b>원 (이자 ${f(s-P)}원)<br>월복리 만기 <b>${f(c)}</b>원 (이자 ${f(c-P)}원)`;
+  }
+}
+["loamt","lorate","loyr"].forEach(i=>$(i).addEventListener("input",loan));
+$("lotype").addEventListener("change",()=>{store.set("in_lotype",$("lotype").value);loan()});
+{const v=store.get("in_lotype",null);if(v)$("lotype").value=v}loan();
+
+// 환율
+function fxRates(){const m={KRW:1};lines("fxrates").forEach(l=>{const[n,v]=l.split(/\s+/);if(n&&+v>0)m[n.toUpperCase()]=+v});return m}
+function fxFill(){
+  const names=Object.keys(fxRates());
+  [["fxfrom",1],["fxto",0]].forEach(([id,d])=>{const s=$(id),keep=s.value||store.get("in_"+id,null);s.length=0;names.forEach(n=>s.add(new Option(n,n)));s.value=names.includes(keep)?keep:names[d]||names[0]});
+  fx();
+}
+function fx(){
+  const m=fxRates(),a=+$("fxamt").value,f=$("fxfrom").value,t=$("fxto").value;
+  if(!m[f]||!m[t]){$("fxres").textContent="";return}
+  $("fxres").textContent=`${(a*m[f]/m[t]).toLocaleString(undefined,{maximumFractionDigits:4})} ${t}`;
+}
+$("fxrates").addEventListener("input",fxFill);$("fxamt").addEventListener("input",fx);
+["fxfrom","fxto"].forEach(id=>$(id).addEventListener("change",()=>{store.set("in_"+id,$(id).value);fx()}));fxFill();
+
+// 날짜 더하기
+function addDate(){
+  if(!$("ad1").value){const t=new Date();$("ad1").value=`${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,"0")}-${String(t.getDate()).padStart(2,"0")}`}
+  const d=new Date($("ad1").value+"T00:00:00");d.setDate(d.getDate()+(+$("adn").value||0));
+  $("adres").textContent=d.toLocaleDateString("ko-KR",{year:"numeric",month:"long",day:"numeric",weekday:"long"});
+}
+["ad1","adn"].forEach(i=>$(i).addEventListener("input",addDate));addDate();
+
+// 정규식
+function rx(){
+  const p=$("rxp").value,t=$("rxt").value;if(!p){$("rxres").textContent="";return}
+  try{
+    const re=new RegExp(p,$("rxf").value.includes("g")?$("rxf").value:$("rxf").value+"g"),ms=[...t.matchAll(re)];
+    $("rxres").innerHTML=`<b>${ms.length}개 일치</b><br>`+ms.slice(0,50).map(m=>`[${m.index}] ${esc(m[0])}${m.length>1?" ← 그룹: "+esc(m.slice(1).join(" | ")):""}`).join("<br>");
+  }catch(e){$("rxres").textContent="⚠️ "+e.message}
+}
+["rxp","rxf","rxt"].forEach(i=>$(i).addEventListener("input",rx));rx();
+
+// 해시
+async function hh(){
+  const t=$("hhin").value;if(!t){$("hhres").textContent="";return}
+  try{
+    const out=[];
+    for(const a of["SHA-1","SHA-256","SHA-384","SHA-512"]){const h=await crypto.subtle.digest(a,new TextEncoder().encode(t));out.push(`<b>${a}</b><br>${[...new Uint8Array(h)].map(x=>x.toString(16).padStart(2,"0")).join("")}`)}
+    $("hhres").innerHTML=out.join("<br><br>");
+  }catch{$("hhres").textContent="⚠️ 이 환경에서는 해시를 지원하지 않습니다 (https 또는 localhost 필요)"}
+}
+$("hhin").addEventListener("input",hh);hh();
+
+// 타임스탬프
+function ep(){
+  const s=$("epin").value.trim();if(!s){$("epres").textContent="";return}
+  let d=/^-?\d+(\.\d+)?$/.test(s)?new Date(+s*(Math.abs(+s)<1e11?1000:1)):new Date(s.replace(" ","T"));
+  if(isNaN(d)){$("epres").textContent="⚠️ 해석할 수 없는 값";return}
+  $("epres").innerHTML=`초: ${Math.floor(d/1000)}<br>밀리초: ${+d}<br>ISO(UTC): ${d.toISOString()}<br>로컬: ${d.toLocaleString("ko-KR")}`;
+}
+$("epin").addEventListener("input",ep);$("epnow").onclick=()=>{$("epin").value=Math.floor(Date.now()/1000);$("epin").dispatchEvent(new Event("input"))};ep();
+
+// 모스부호
+const mc={A:".-",B:"-...",C:"-.-.",D:"-..",E:".",F:"..-.",G:"--.",H:"....",I:"..",J:".---",K:"-.-",L:".-..",M:"--",N:"-.",O:"---",P:".--.",Q:"--.-",R:".-.",S:"...",T:"-",U:"..-",V:"...-",W:".--",X:"-..-",Y:"-.--",Z:"--..",0:"-----",1:".----",2:"..---",3:"...--",4:"....-",5:".....",6:"-....",7:"--...",8:"---..",9:"----."};
+const mrev=Object.fromEntries(Object.entries(mc).map(([k,v])=>[v,k]));
+$("moenc").onclick=()=>$("moout").textContent=[...$("moin").value.toUpperCase()].map(c=>c===" "?"/":mc[c]||"").filter(Boolean).join(" ");
+$("modec").onclick=()=>$("moout").textContent=$("moin").value.trim().split(/\s*\/\s*/).map(w=>w.split(/\s+/).map(c=>mrev[c]||"?").join("")).join(" ");
 
 show(tabs.some(t=>"#"+t[0]===location.hash)?location.hash.slice(1):null);
 </script>
