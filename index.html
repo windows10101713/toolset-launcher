@@ -167,6 +167,79 @@ small{color:#9aa}
   <div id="hlist"></div>
 </section>
 
+<section id="calc">
+  <input type="text" id="cexpr" placeholder="수식 입력 예: (12+8)*3/4  2^10  15%4">
+  <div class="big" id="cout"></div>
+  <small>+ − * / % ^ ( ) 사용 가능 · Enter로 기록에 저장</small>
+</section>
+
+<section id="unit">
+  <div class="row"><select id="ucat"></select></div>
+  <div class="row"><input type="number" id="uval" value="1" step="any" style="width:130px"><select id="ufrom"></select> → <select id="uto"></select></div>
+  <div class="big" id="ures"></div>
+</section>
+
+<section id="dutch">
+  <div class="row">총액 <input type="number" id="dtotal" value="100000" style="width:130px"> 인원 <input type="number" id="dppl" value="4" min="1"> 팁 % <input type="number" id="dtip" value="0" min="0"></div>
+  <div class="big" id="dures" style="font-size:2rem"></div>
+</section>
+
+<section id="bmi">
+  <div class="row">키(cm) <input type="number" id="bh" value="170"> 몸무게(kg) <input type="number" id="bw" value="65"></div>
+  <div class="big" id="bres" style="font-size:2rem"></div>
+</section>
+
+<section id="dates">
+  <div class="row">날짜 1(생일/시작) <input type="date" id="d1"></div>
+  <div class="row">날짜 2 (비우면 오늘) <input type="date" id="d2"></div>
+  <div class="mid" id="dres2"></div>
+</section>
+
+<section id="pomo">
+  <div class="big" id="pdisp">25:00</div>
+  <div id="pphase" class="mid"></div>
+  <div class="row">집중 <input type="number" id="pwork" value="25" min="1"> 분 휴식 <input type="number" id="pbrk" value="5" min="1"> 분</div>
+  <div class="row"><button class="btn" id="pgo">시작</button><button class="btn red" id="pstop">정지</button></div>
+  <small id="pcnt"></small>
+</section>
+
+<section id="todo">
+  <div class="row"><input type="text" id="tdtext" placeholder="할 일" style="width:260px"><button class="btn" id="tdadd">추가</button><button class="btn sub" id="tdclean">완료 삭제</button></div>
+  <div id="tdlist"></div>
+</section>
+
+<section id="ball">
+  <input type="text" id="bq" placeholder="질문을 입력하세요">
+  <div class="big" id="bans">🔮</div>
+  <button class="btn" id="bgo">물어보기</button>
+</section>
+
+<section id="react">
+  <div id="rbox" style="height:200px;border-radius:16px;background:#2a2f45;display:flex;align-items:center;justify-content:center;font-size:1.4rem;cursor:pointer;user-select:none">클릭해서 시작</div>
+  <div class="mid" id="rbest"></div>
+</section>
+
+<section id="clock">
+  <div id="clist"></div>
+</section>
+
+<section id="text">
+  <textarea id="tin" rows="5" placeholder="입력"></textarea>
+  <div class="row" id="tbtns"></div>
+  <textarea id="tout" rows="5" placeholder="결과" readonly></textarea>
+  <div class="row"><button class="btn sub" id="tcopy">결과 복사</button><button class="btn sub" id="tswap">결과를 입력으로</button></div>
+</section>
+
+<section id="base">
+  <div class="row"><input type="text" id="bval" value="255" style="width:200px"> 진법 <select id="bfrom"><option value="10">10</option><option value="2">2</option><option value="8">8</option><option value="16">16</option></select></div>
+  <div id="bout" class="mid" style="font-family:monospace"></div>
+</section>
+
+<section id="uuid">
+  <div class="big" id="uures" style="font-size:1.2rem;font-family:monospace"></div>
+  <div class="row"><button class="btn" id="uugo">UUID 생성</button><button class="btn sub" id="uucopy">복사</button></div>
+</section>
+
 </main>
 <script>
 const $=id=>document.getElementById(id);
@@ -181,7 +254,10 @@ const copy=t=>navigator.clipboard?.writeText(t);
 const tabs=[["roulette","🎡 룰렛","roulette spin 돌림판 추첨"],["dice","🎲 주사위","dice 주사위"],["coin","🪙 동전","coin 동전 앞뒤"],["number","🔢 숫자","random number 난수 숫자"],
 ["lotto","🎱 로또","lotto 로또 복권"],["team","👥 팀 나누기","team 팀 조 편성"],["order","📋 순서/추첨","order 순서 추첨 섞기"],["ladder","🪜 사다리","ladder 사다리 매칭 제비뽑기"],
 ["rps","✌️ 가위바위보","rps 가위 바위 보"],["card","🃏 카드","card 트럼프 카드 뽑기"],["pw","🔑 비밀번호","password 비번 비밀번호 생성"],["color","🎨 색상","color 색 컬러 hex"],
-["dday","📅 D-day","dday 날짜 디데이 일수"],["count","🔤 글자 수","count 글자 수 세기 문자"],["score","🏆 점수판","score 점수 점수판 스코어"],["memo","📝 메모","memo 메모 저장 노트"],["history","🕘 기록","history 기록 저장 로그 백업"]];
+["dday","📅 D-day","dday 날짜 디데이 일수"],["count","🔤 글자 수","count 글자 수 세기 문자"],["score","🏆 점수판","score 점수 점수판 스코어"],["calc","🧮 계산기","calculator 계산기 수식"],["unit","📏 단위 변환","unit 단위 변환 길이 무게 온도"],["dutch","💸 더치페이","dutch 더치페이 정산 팁 n빵"],["bmi","⚖️ BMI","bmi 비만도 키 몸무게"],
+["dates","🎂 날짜/나이","date age 나이 날짜 차이 생일"],["pomo","🍅 포모도로","pomodoro 포모도로 집중 타이머 공부"],["todo","✅ 체크리스트","todo checklist 할 일 투두"],["ball","🔮 예/아니오","8ball yes no 예 아니오 고민 결정"],
+["react","⚡ 반응속도","reaction 반응 속도 게임"],["clock","🌏 세계 시계","world clock 세계 시계 시간 타임존"],["text","✍️ 텍스트 변환","text base64 url json 대문자 소문자 인코딩 변환"],["base","💻 진법 변환","base binary hex 진법 2진수 16진수"],["uuid","🆔 UUID","uuid guid 랜덤 아이디"],
+["memo","📝 메모","memo 메모 저장 노트"],["history","🕘 기록","history 기록 저장 로그 백업"]];
 tabs.forEach(([id,t,kw])=>{const b=document.createElement("button"),[ic,...nm]=t.split(" ");b.innerHTML=`<span class="ic">${ic}</span><span>${nm.join(" ")}</span>`;b.onclick=()=>show(id);b.dataset.id=id;b.dataset.kw=(t+" "+kw).toLowerCase();$("nav").append(b)});
 function show(id){
   tabs.forEach(([i])=>$(i).classList.toggle("on",i===id));
@@ -382,6 +458,130 @@ $("scadd").onclick=()=>{const n=$("scname").value.trim();if(!n)return;sc.push({n
 $("scname").addEventListener("keydown",e=>{if(e.key==="Enter")$("scadd").click()});
 $("scclear").onclick=()=>{if(confirm("점수판을 초기화할까요?")){sc=[];scRender()}};
 scRender();
+
+// 계산기
+function calc(){
+  const s=$("cexpr").value.trim();if(!s){$("cout").textContent="";return null}
+  if(!/^[0-9+\-*/%^().\s]+$/.test(s)){$("cout").textContent="⚠️";return null}
+  try{const v=Function('"use strict";return ('+s.replace(/\^/g,"**")+')')();if(typeof v!=="number"||!isFinite(v))throw 0;$("cout").textContent=+v.toPrecision(12);return v}catch{$("cout").textContent="⚠️";return null}
+}
+$("cexpr").addEventListener("input",calc);
+$("cexpr").addEventListener("keydown",e=>{if(e.key==="Enter"){const v=calc();if(v!==null)log("계산",`${$("cexpr").value} = ${v}`)}});calc();
+
+// 단위 변환
+const units={길이:{mm:.001,cm:.01,m:1,km:1000,inch:.0254,ft:.3048,yard:.9144,mile:1609.344},
+무게:{mg:1e-6,g:.001,kg:1,t:1000,oz:.028349523,lb:.45359237,"근(600g)":.6},
+부피:{mL:.001,L:1,"m³":1000,"tsp":.00492892,"cup(US)":.236588,gal:3.78541},
+면적:{"㎡":1,"평":3.305785,"㎢":1e6,ha:1e4,acre:4046.856},
+데이터:{B:1,KB:1024,MB:1048576,GB:1073741824,TB:1099511627776},
+속도:{"m/s":1,"km/h":1/3.6,mph:.44704,knot:.514444},
+온도:{"°C":0,"°F":0,K:0}};
+Object.keys(units).forEach(k=>$("ucat").add(new Option(k,k)));
+function fillUnits(keep){
+  const u=Object.keys(units[$("ucat").value]);
+  [$("ufrom"),$("uto")].forEach((s,i)=>{s.length=0;u.forEach(x=>s.add(new Option(x,x)));s.value=u[Math.min(i,u.length-1)]});
+  if(keep){["ufrom","uto"].forEach(id=>{const v=store.get("in_"+id,null);if(v&&[...$(id).options].some(o=>o.value===v))$(id).value=v})}
+}
+function conv(){
+  const c=$("ucat").value,v=+$("uval").value,f=$("ufrom").value,t=$("uto").value;let r;
+  if(c==="온도"){const k=f==="°C"?v+273.15:f==="°F"?(v-32)*5/9+273.15:v;r=t==="°C"?k-273.15:t==="°F"?(k-273.15)*9/5+32:k}
+  else r=v*units[c][f]/units[c][t];
+  $("ures").textContent=`${+r.toPrecision(10)} ${t}`;
+}
+fillUnits(true);
+["ucat","ufrom","uto"].forEach(id=>$(id).addEventListener("change",()=>{if(id==="ucat")fillUnits();store.set("in_"+id,$(id).value);conv()}));
+$("uval").addEventListener("input",conv);
+{const c=store.get("in_ucat",null);if(c&&units[c]){$("ucat").value=c;fillUnits(true)}}conv();
+
+// 더치페이
+function dutch(){
+  const t=+$("dtotal").value,p=Math.max(1,+$("dppl").value),tip=+$("dtip").value||0,all=t*(1+tip/100),per=all/p;
+  $("dures").innerHTML=`1인당 <b>${Math.ceil(per/10)*10}</b>원<br><small>(총 ${Math.round(all).toLocaleString()}원 · 10원 단위 올림)</small>`;
+}
+["dtotal","dppl","dtip"].forEach(i=>$(i).addEventListener("input",dutch));dutch();
+
+// BMI
+function bmi(){
+  const h=+$("bh").value/100,w=+$("bw").value;if(!h||!w){$("bres").textContent="";return}
+  const b=w/(h*h),g=b<18.5?"저체중":b<23?"정상":b<25?"과체중":b<30?"비만":"고도비만";
+  $("bres").innerHTML=`${b.toFixed(1)} <small>${g}</small>`;
+}
+["bh","bw"].forEach(i=>$(i).addEventListener("input",bmi));bmi();
+
+// 날짜/나이
+function dates(){
+  if(!$("d1").value){$("dres2").textContent="";return}
+  const a=new Date($("d1").value+"T00:00:00"),t=new Date();t.setHours(0,0,0,0);
+  const b=$("d2").value?new Date($("d2").value+"T00:00:00"):t,days=Math.round((b-a)/864e5);
+  let age=b.getFullYear()-a.getFullYear();if(b.getMonth()<a.getMonth()||(b.getMonth()===a.getMonth()&&b.getDate()<a.getDate()))age--;
+  $("dres2").innerHTML=`${Math.abs(days).toLocaleString()}일 ${days<0?"전":"차이"}<br>${Math.abs(days/7).toFixed(1)}주 · 약 ${Math.abs(days/30.4375).toFixed(1)}개월<br>${days>=0?`만 나이: <b>${age}</b>세 (한국 나이 ${b.getFullYear()-a.getFullYear()+1}세)`:""}`;
+}
+["d1","d2"].forEach(i=>$(i).addEventListener("input",dates));dates();
+
+// 포모도로
+let ptid=null,pend=0,pwork=true;
+const beep=()=>{try{const a=new AudioContext(),o=a.createOscillator();o.connect(a.destination);o.start();setTimeout(()=>{o.stop();a.close()},400)}catch{}};
+const today=()=>new Date().toISOString().slice(0,10);
+function pcount(){const d=store.get("pomo",{});$("pcnt").textContent=`오늘 완료한 집중 세션: ${d[today()]||0}회`}pcount();
+function pphase(work){pwork=work;pend=Date.now()+(+($(work?"pwork":"pbrk").value)||1)*60000;$("pphase").textContent=work?"🔥 집중":"☕ 휴식"}
+function ptick(){
+  const left=pend-Date.now();
+  if(left<=0){beep();if(pwork){const d=store.get("pomo",{});d[today()]=(d[today()]||0)+1;store.set("pomo",d);pcount();log("포모도로","집중 1회 완료")}pphase(!pwork);return}
+  const s=Math.ceil(left/1000);$("pdisp").textContent=String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");document.title=$("pdisp").textContent+" · 툴 런처";
+}
+$("pgo").onclick=()=>{clearInterval(ptid);pphase(true);ptick();ptid=setInterval(ptick,500)};
+$("pstop").onclick=()=>{clearInterval(ptid);$("pphase").textContent="";$("pdisp").textContent="00:00";document.title="종합 툴 세트"};
+
+// 체크리스트
+let td=store.get("todo",[]);
+function tdRender(){
+  store.set("todo",td);
+  $("tdlist").innerHTML=td.map((x,i)=>`<div class="item"><label><input type="checkbox" data-i="${i}" ${x.d?"checked":""}> <span style="${x.d?"text-decoration:line-through;opacity:.5":""}">${esc(x.t)}</span></label><button class="btn red" data-x="${i}">✕</button></div>`).join("");
+}
+$("tdlist").onclick=e=>{const el=e.target;if(el.dataset.x!==undefined){td.splice(+el.dataset.x,1);tdRender()}else if(el.dataset.i!==undefined){td[+el.dataset.i].d=el.checked;tdRender()}};
+$("tdadd").onclick=()=>{const t=$("tdtext").value.trim();if(!t)return;td.push({t,d:false});$("tdtext").value="";$("tdtext").dispatchEvent(new Event("input"));tdRender()};
+$("tdtext").addEventListener("keydown",e=>{if(e.key==="Enter")$("tdadd").click()});
+$("tdclean").onclick=()=>{td=td.filter(x=>!x.d);tdRender()};tdRender();
+
+// 예/아니오
+const answers=["확실히 YES! ✅","그럼요 👍","아마도 그럴 듯해요","지금은 애매해요 🤔","다시 물어보세요","별로 추천하지 않아요","아니요 ❌","절대 안 돼요 🙅","운명이 그렇다고 해요 ✨","해보세요! 🔥"];
+$("bgo").onclick=()=>{const a=answers[rnd(answers.length)];$("bans").textContent=a;log("예/아니오",`${$("bq").value||"(질문 없음)"} → ${a}`)};
+
+// 반응속도
+let rstate=0,rt0=0,rto=null,rbest=store.get("rbest",null);
+const rb=$("rbox"),rbShow=()=>$("rbest").textContent=rbest?`최고 기록: ${rbest}ms`:"";rbShow();
+rb.onclick=()=>{
+  if(rstate===0){rstate=1;rb.style.background="#c0392b";rb.textContent="초록색이 되면 클릭!";rto=setTimeout(()=>{rstate=2;rb.style.background="#27ae60";rb.textContent="지금!";rt0=performance.now()},1000+Math.random()*3000)}
+  else if(rstate===1){clearTimeout(rto);rstate=0;rb.style.background="#2a2f45";rb.textContent="너무 빨라요! 다시 클릭"}
+  else{const ms=Math.round(performance.now()-rt0);rstate=0;rb.style.background="#2a2f45";rb.textContent=`${ms}ms · 다시 클릭`;if(!rbest||ms<rbest){rbest=ms;store.set("rbest",ms);rbShow()}log("반응속도",ms+"ms")}
+};
+
+// 세계 시계
+const zones=[["서울","Asia/Seoul"],["도쿄","Asia/Tokyo"],["베이징","Asia/Shanghai"],["뉴델리","Asia/Kolkata"],["두바이","Asia/Dubai"],["런던","Europe/London"],["파리","Europe/Paris"],["뉴욕","America/New_York"],["로스앤젤레스","America/Los_Angeles"],["시드니","Australia/Sydney"]];
+function clk(){
+  $("clist").innerHTML=zones.map(([n,z])=>`<div class="item"><b>${n}</b><span>${new Intl.DateTimeFormat("ko-KR",{timeZone:z,month:"numeric",day:"numeric",weekday:"short",hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false}).format(new Date())}</span></div>`).join("");
+}
+clk();setInterval(()=>{if($("clock").classList.contains("on"))clk()},1000);
+
+// 텍스트 변환
+const b64e=s=>btoa(String.fromCharCode(...new TextEncoder().encode(s))),b64d=s=>new TextDecoder().decode(Uint8Array.from(atob(s),c=>c.charCodeAt(0)));
+const tools={"대문자":s=>s.toUpperCase(),"소문자":s=>s.toLowerCase(),"뒤집기":s=>[...s].reverse().join(""),"Base64 인코딩":b64e,"Base64 디코딩":b64d,"URL 인코딩":encodeURIComponent,"URL 디코딩":decodeURIComponent,
+"JSON 정리":s=>JSON.stringify(JSON.parse(s),null,2),"줄 정렬":s=>s.split("\n").sort((a,b)=>a.localeCompare(b,"ko")).join("\n"),"중복 줄 제거":s=>[...new Set(s.split("\n"))].join("\n"),"공백 제거":s=>s.replace(/\s+/g," ").trim()};
+Object.entries(tools).forEach(([n,f])=>{const b=document.createElement("button");b.className="btn sub";b.textContent=n;b.onclick=()=>{try{$("tout").value=f($("tin").value)}catch{$("tout").value="⚠️ 변환할 수 없는 입력입니다"}};$("tbtns").append(b)});
+$("tcopy").onclick=()=>copy($("tout").value);
+$("tswap").onclick=()=>{$("tin").value=$("tout").value;$("tin").dispatchEvent(new Event("input"))};
+
+// 진법
+function base(){
+  const s=$("bval").value.trim(),f=+$("bfrom").value,n=parseInt(s,f);
+  $("bout").innerHTML=isNaN(n)?"⚠️":`2진수: ${n.toString(2)}<br>8진수: ${n.toString(8)}<br>10진수: ${n}<br>16진수: ${n.toString(16).toUpperCase()}`;
+}
+$("bval").addEventListener("input",base);$("bfrom").addEventListener("change",()=>{store.set("in_bfrom",$("bfrom").value);base()});
+{const v=store.get("in_bfrom",null);if(v)$("bfrom").value=v}base();
+
+// UUID
+$("uugo").onclick=()=>{$("uures").textContent=crypto.randomUUID();};
+$("uucopy").onclick=()=>copy($("uures").textContent);
 
 show(tabs.some(t=>"#"+t[0]===location.hash)?location.hash.slice(1):null);
 </script>
