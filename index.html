@@ -3,7 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>종합 툴 세트</title>
+<meta name="description" content="룰렛, 주사위, 계산기 등 50여 가지 도구를 모은 타일형 툴 런처">
+<meta name="theme-color" content="#12141c">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<title>종합 툴 런처</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:system-ui,"Malgun Gothic",sans-serif;background:#12141c;color:#eee}
@@ -69,14 +73,34 @@ body.light #chips button.on{background:#5b6cff;color:#fff}
 body.light .team,body.light .item{background:#fff}
 body.light .btn.sub{background:#c9d0ea;color:#222}
 body.light small{color:#667}
+header{background:linear-gradient(135deg,#5b6cff,#9b5bff);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;font-size:1.6rem;letter-spacing:-.5px}
+header #theme{-webkit-text-fill-color:initial}
+section.on{background:#181b27;border:1px solid #262c45;border-radius:20px;padding:20px;animation:fade .2s ease-out;box-shadow:0 8px 30px #0004}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+body.light section.on{background:#fff;border-color:#dde1f0;box-shadow:0 8px 30px #2233661a}
+:focus-visible{outline:2px solid #8f9bff;outline-offset:2px}
+.btn{transition:transform .1s,filter .15s;font-weight:600}
+.btn:active{transform:scale(.96)}
+.btn:disabled{opacity:.6;cursor:default}
+textarea,input,select{transition:border-color .15s}
+textarea:focus,input:focus,select:focus{border-color:#5b6cff;outline:none}
+nav button{box-shadow:0 2px 10px #0003}
+nav button:hover{box-shadow:0 8px 20px #5b6cff33;border-color:#5b6cff}
+body.light nav button:hover{background:#eef0ff}
+.die{box-shadow:0 4px 10px #0005}
+.item{border:1px solid #ffffff10}
+body.light .item,body.light .team{border-color:#e3e6f2}
+body.light #bar b{color:#222}
+@media (max-width:480px){main{padding:10px}section.on{padding:14px}.big{font-size:2.2rem}nav{grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px;padding:8px 10px 20px}nav button .ic{font-size:2.1rem}nav button{font-size:.9rem}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<header>🧰 종합 툴 런처<button class="btn sub" id="theme" title="테마 전환">🌓</button></header>
+<header><span style="-webkit-text-fill-color:initial">🧰</span> 종합 툴 런처<button class="btn sub" id="theme" title="테마 전환">🌓</button></header>
 <div id="bar"><button class="btn sub" id="back">← 홈</button><b id="barname"></b></div>
-<input type="search" id="search" placeholder="🔍 도구 검색 ( / 키로 이동 )">
-<div id="chips"></div>
-<div id="toast"></div>
+<input type="search" id="search" aria-label="도구 검색" placeholder="🔍 도구 검색 ( / 키로 이동 )">
+<div id="chips" role="group" aria-label="분류"></div>
+<div id="toast" role="status" aria-live="polite"></div>
 <nav id="nav"></nav>
 <main>
 
@@ -412,7 +436,7 @@ const $=id=>document.getElementById(id);
 const rnd=n=>{const a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]%n};
 const lines=id=>$(id).value.split("\n").map(s=>s.trim()).filter(Boolean);
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
-const store={get:(k,d)=>{try{return JSON.parse(localStorage.getItem("tk_"+k))??d}catch{return d}},set:(k,v)=>localStorage.setItem("tk_"+k,JSON.stringify(v))};
+const store={get:(k,d)=>{try{return JSON.parse(localStorage.getItem("tk_"+k))??d}catch{return d}},set:(k,v)=>{try{localStorage.setItem("tk_"+k,JSON.stringify(v))}catch{}}};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const copy=t=>navigator.clipboard?.writeText(t);
 
@@ -449,7 +473,7 @@ function renderTiles(){
   if(!l.length)$("nav").innerHTML='<div class="empty">결과가 없습니다</div>';
   l.forEach(([id,t])=>{
     const b=document.createElement("button"),[ic,...nm]=t.split(" ");
-    b.innerHTML=`<span class="star ${favs.includes(id)?"on":""}" title="즐겨찾기">★</span><span class="ic">${ic}</span><span>${nm.join(" ")}</span>`;
+    b.innerHTML=`<span class="star ${favs.includes(id)?"on":""}" aria-hidden="true" title="즐겨찾기">★</span><span class="ic">${ic}</span><span>${nm.join(" ")}</span>`;
     b.onclick=e=>{
       if(e.target.classList.contains("star")){favs=favs.includes(id)?favs.filter(x=>x!==id):[...favs,id];store.set("favs",favs);renderTiles();return}
       show(id);
@@ -458,15 +482,20 @@ function renderTiles(){
   });
 }
 function toast(m){const t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove("on"),1200)}
-function show(id){
+function show(id,noPush){
   tabs.forEach(([i])=>$(i).classList.toggle("on",i===id));
   const home=!id;
   $("nav").classList.toggle("hide",!home);$("search").classList.toggle("hide",!home);$("chips").classList.toggle("hide",!home);$("bar").classList.toggle("on",!home);
   if(!home){recent=[id,...recent.filter(x=>x!==id)].slice(0,8);store.set("recent",recent)}else renderTiles();
   if(!home)$("barname").textContent=tabs.find(t=>t[0]===id)[1];
   if(id==="history")renderHistory();
-  history.replaceState(null,"",home?"#":"#"+id);
+  document.title=home?"종합 툴 런처":tabs.find(t=>t[0]===id)[1].split(" ").slice(1).join(" ")+" · 종합 툴 런처";
+  const h=home?"":"#"+id;
+  if(!noPush&&location.hash!==h)history.pushState(null,"",h||location.pathname+location.search);
+  window.scrollTo(0,0);
 }
+const fromHash=()=>{const id=location.hash.slice(1);return tabs.some(t=>t[0]===id)?id:null};
+addEventListener("popstate",()=>show(fromHash(),true));addEventListener("hashchange",()=>show(fromHash(),true));
 $("back").onclick=()=>show(null);
 document.addEventListener("keydown",e=>{
   const typing=/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName);
@@ -477,7 +506,7 @@ $("search").oninput=renderTiles;
 $("search").onkeydown=e=>{if(e.key==="Enter"){const b=$("nav").querySelector("button");if(b)b.click()}};
 renderChips();
 document.addEventListener("click",e=>{const el=e.target.closest(".big,.mid");if(el&&!el.querySelector("button,input")&&el.textContent.trim()){copy(el.textContent.trim());toast("📋 복사됨")}});
-if(store.get("light",false))document.body.classList.add("light");
+if(store.get("light",null)??(window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches))document.body.classList.add("light");
 $("theme").onclick=()=>store.set("light",document.body.classList.toggle("light"));
 
 // 입력값 자동 저장/복원
@@ -518,6 +547,7 @@ function presets(id){
 
 // 룰렛
 const cv=$("wheel"),cx=cv.getContext("2d");let ang=0,spinning=false;
+{const dpr=window.devicePixelRatio||1;cv.width=cv.height=360*dpr;cv.style.width="360px";cv.style.height="auto";cx.scale(dpr,dpr)}
 function draw(){
   const it=lines("ritems"),n=it.length||1,r=180;
   cx.clearRect(0,0,360,360);
@@ -738,7 +768,7 @@ function ptick(){
   const s=Math.ceil(left/1000);$("pdisp").textContent=String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");document.title=$("pdisp").textContent+" · 툴 런처";
 }
 $("pgo").onclick=()=>{clearInterval(ptid);pphase(true);ptick();ptid=setInterval(ptick,500)};
-$("pstop").onclick=()=>{clearInterval(ptid);$("pphase").textContent="";$("pdisp").textContent="00:00";document.title="종합 툴 세트"};
+$("pstop").onclick=()=>{clearInterval(ptid);$("pphase").textContent="";$("pdisp").textContent="00:00";document.title="종합 툴 런처"};
 
 // 체크리스트
 let td=store.get("todo",[]);
@@ -1059,7 +1089,8 @@ const mrev=Object.fromEntries(Object.entries(mc).map(([k,v])=>[v,k]));
 $("moenc").onclick=()=>$("moout").textContent=[...$("moin").value.toUpperCase()].map(c=>c===" "?"/":mc[c]||"").filter(Boolean).join(" ");
 $("modec").onclick=()=>$("moout").textContent=$("moin").value.trim().split(/\s*\/\s*/).map(w=>w.split(/\s+/).map(c=>mrev[c]||"?").join("")).join(" ");
 
-show(tabs.some(t=>"#"+t[0]===location.hash)?location.hash.slice(1):null);
+show(fromHash(),true);
+if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register("sw.js").catch(()=>{});
 </script>
 </body>
 </html>

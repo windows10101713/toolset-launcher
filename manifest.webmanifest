@@ -1,0 +1,11 @@
+{
+  "name": "종합 툴 런처",
+  "short_name": "툴 런처",
+  "description": "룰렛, 주사위, 계산기 등 50여 가지 도구를 모은 타일형 툴 런처",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#12141c",
+  "theme_color": "#12141c",
+  "lang": "ko",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}
