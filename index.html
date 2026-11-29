@@ -40,12 +40,43 @@ canvas{max-width:100%}
 .preset button{padding:6px 10px;font-size:.85rem}
 .sw{width:120px;height:80px;border-radius:12px;margin:0 auto;border:2px solid #fff3}
 small{color:#9aa}
+#chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;max-width:860px;margin:0 auto 8px;padding:0 16px}
+#chips.hide{display:none}
+#chips button{background:#1d2130;color:#ccd;border:1px solid #2f3550;border-radius:999px;padding:6px 12px;cursor:pointer;font-size:.9rem}
+#chips button.on{background:#5b6cff;color:#fff;border-color:#5b6cff}
+nav button{position:relative}
+nav button .star{position:absolute;top:8px;right:10px;font-size:1.1rem;opacity:.35}
+nav button .star.on{opacity:1;color:#ffc107}
+nav button .star:hover{opacity:1}
+nav .empty{grid-column:1/-1;text-align:center;color:#9aa;padding:30px}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#000c;color:#fff;padding:10px 18px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .25s}
+#toast.on{opacity:1}
+#theme{position:absolute;right:12px;top:12px;padding:6px 10px}
+header{position:relative}
+.big,.mid{cursor:copy}
+@keyframes flip{from{transform:rotateY(0)}to{transform:rotateY(720deg)}}
+.flip{animation:flip .6s ease-out;display:inline-block}
+.ball.bonus{outline:3px dashed #fff8;margin-left:12px}
+.chips2{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:8px 0}
+.chips2 button{padding:6px 12px;font-size:.9rem}
+#brc{width:140px;height:140px;border-radius:50%;background:#5b6cff;margin:24px auto;display:flex;align-items:center;justify-content:center;font-size:1.2rem;font-weight:700;transition:transform 4s ease-in-out}
+.ok{color:#2ecc71}.no{color:#e74c3c}
+.typed{font-size:1.4rem;margin:12px 0;line-height:1.6}
+body.light{background:#f3f5fb;color:#222}
+body.light textarea,body.light input,body.light select{background:#fff;color:#222;border-color:#c5cbe0}
+body.light nav button,body.light #chips button{background:#fff;color:#222;border-color:#d5d9ea}
+body.light #chips button.on{background:#5b6cff;color:#fff}
+body.light .team,body.light .item{background:#fff}
+body.light .btn.sub{background:#c9d0ea;color:#222}
+body.light small{color:#667}
 </style>
 </head>
 <body>
-<header>🧰 종합 툴 런처</header>
+<header>🧰 종합 툴 런처<button class="btn sub" id="theme" title="테마 전환">🌓</button></header>
 <div id="bar"><button class="btn sub" id="back">← 홈</button><b id="barname"></b></div>
-<input type="search" id="search" placeholder="🔍 도구 검색 (예: 주사위, 비번, 저장...)">
+<input type="search" id="search" placeholder="🔍 도구 검색 ( / 키로 이동 )">
+<div id="chips"></div>
+<div id="toast"></div>
 <nav id="nav"></nav>
 <main>
 
@@ -63,6 +94,7 @@ small{color:#9aa}
 
 <section id="dice">
   <div class="row">개수 <input type="number" id="dn" value="2" min="1" max="10"> 면 수 <input type="number" id="ds" value="6" min="2" max="1000"></div>
+  <div class="chips2" id="dpre"></div>
   <div id="dres" class="big"></div>
   <div id="dsum" class="mid"></div>
   <button class="btn" id="droll">굴리기</button>
@@ -163,7 +195,7 @@ small{color:#9aa}
 
 <section id="history">
   <input type="search" id="hsearch" placeholder="🔍 기록 검색">
-  <div class="row"><button class="btn sub" id="hexp">TXT 내보내기</button><button class="btn sub" id="hjson">JSON 백업</button><button class="btn red" id="hclear">기록 삭제</button></div>
+  <div class="row"><button class="btn sub" id="hexp">TXT 내보내기</button><button class="btn sub" id="hjson">JSON 백업</button><label class="btn sub">📥 JSON 복구<input type="file" id="himp" accept=".json" hidden data-nosave></label><button class="btn red" id="hclear">기록 삭제</button></div>
   <div id="hlist"></div>
 </section>
 
@@ -240,6 +272,59 @@ small{color:#9aa}
   <div class="row"><button class="btn" id="uugo">UUID 생성</button><button class="btn sub" id="uucopy">복사</button></div>
 </section>
 
+<section id="timer">
+  <div class="big" id="tdisp">00:00.0</div>
+  <div class="row"><input type="number" id="tmin" value="0" min="0"> 분 <input type="number" id="tsec" value="30" min="0"> 초</div>
+  <div class="row"><button class="btn" id="tstart">타이머 시작</button><button class="btn" id="swstart">스톱워치</button><button class="btn sub" id="tlap">랩</button><button class="btn red" id="tstop">정지/리셋</button></div>
+  <div id="laps"></div>
+</section>
+
+<section id="menu">
+  <div class="row"><select id="mncat"></select></div>
+  <div class="big" id="mnres" style="font-size:2.2rem"></div>
+  <div class="row"><button class="btn" id="mngo">메뉴 추천</button><button class="btn sub" id="mnroul">이 분류를 룰렛으로</button></div>
+</section>
+
+<section id="typing">
+  <div class="typed" id="typrompt"></div>
+  <textarea id="tyin" rows="2" placeholder="위 문장을 그대로 입력하세요" data-nosave></textarea>
+  <div class="mid" id="tyres"></div>
+  <div class="row"><button class="btn" id="tynew">새 문장</button></div>
+  <small id="tybest"></small>
+</section>
+
+<section id="mental">
+  <div class="row">난이도 <select id="mmlvl"><option value="1">쉬움</option><option value="2" selected>보통</option><option value="3">어려움</option></select> <button class="btn sub" id="mmnew">새로 시작</button></div>
+  <div class="big" id="mmq"></div>
+  <input type="number" id="mma" placeholder="정답 입력 후 Enter" style="width:200px" data-nosave>
+  <div class="mid" id="mmstat"></div>
+</section>
+
+<section id="percent">
+  <div class="row"><input type="number" id="pc1a" value="200" step="any"> 의 <input type="number" id="pc1b" value="15" step="any"> % = <b id="pc1r"></b></div>
+  <div class="row"><input type="number" id="pc2a" value="30" step="any"> 은(는) <input type="number" id="pc2b" value="120" step="any"> 의 <b id="pc2r"></b> %</div>
+  <div class="row"><input type="number" id="pc3a" value="50000" step="any"> 에서 <input type="number" id="pc3b" value="20" step="any"> % 증가 = <b id="pc3r"></b> / 감소 = <b id="pc3s"></b></div>
+</section>
+
+<section id="breath">
+  <div id="brc">준비</div>
+  <div class="row"><button class="btn" id="brgo">4-7-8 호흡 시작</button><button class="btn red" id="brstop">정지</button></div>
+  <small id="brcnt"></small>
+</section>
+
+<section id="baseball">
+  <div class="mid" id="bbmsg">서로 다른 숫자 3개(1~9)를 맞혀보세요</div>
+  <input type="text" id="bbin" maxlength="3" placeholder="예: 123" style="width:140px" data-nosave inputmode="numeric">
+  <button class="btn" id="bbgo">확인</button> <button class="btn sub" id="bbnew">새 게임</button>
+  <div id="bblist"></div>
+</section>
+
+<section id="cconv">
+  <div class="row"><input type="color" id="ccpick" value="#5b6cff" style="width:70px;height:50px;padding:2px"><input type="text" id="cctext" value="#5b6cff" style="width:240px" placeholder="#hex 또는 rgb(…) 또는 r,g,b"></div>
+  <div class="sw" id="ccsw"></div>
+  <div class="mid" id="ccout" style="font-family:monospace"></div>
+</section>
+
 </main>
 <script>
 const $=id=>document.getElementById(id);
@@ -257,24 +342,62 @@ const tabs=[["roulette","🎡 룰렛","roulette spin 돌림판 추첨"],["dice",
 ["dday","📅 D-day","dday 날짜 디데이 일수"],["count","🔤 글자 수","count 글자 수 세기 문자"],["score","🏆 점수판","score 점수 점수판 스코어"],["calc","🧮 계산기","calculator 계산기 수식"],["unit","📏 단위 변환","unit 단위 변환 길이 무게 온도"],["dutch","💸 더치페이","dutch 더치페이 정산 팁 n빵"],["bmi","⚖️ BMI","bmi 비만도 키 몸무게"],
 ["dates","🎂 날짜/나이","date age 나이 날짜 차이 생일"],["pomo","🍅 포모도로","pomodoro 포모도로 집중 타이머 공부"],["todo","✅ 체크리스트","todo checklist 할 일 투두"],["ball","🔮 예/아니오","8ball yes no 예 아니오 고민 결정"],
 ["react","⚡ 반응속도","reaction 반응 속도 게임"],["clock","🌏 세계 시계","world clock 세계 시계 시간 타임존"],["text","✍️ 텍스트 변환","text base64 url json 대문자 소문자 인코딩 변환"],["base","💻 진법 변환","base binary hex 진법 2진수 16진수"],["uuid","🆔 UUID","uuid guid 랜덤 아이디"],
+["timer","⏱ 타이머","timer stopwatch 타이머 스톱워치 랩"],["menu","🍱 메뉴 추천","menu food 메뉴 추천 점심 저녁 뭐먹지"],["typing","⌨️ 타자 연습","typing 타자 속도 연습 타수"],["mental","🧠 암산 퀴즈","math quiz 암산 퀴즈 수학 계산 게임"],
+["percent","％ 퍼센트","percent 퍼센트 비율 할인 증가 감소"],["breath","🌬️ 호흡 가이드","breath 호흡 명상 4-7-8 휴식"],["baseball","⚾ 숫자 야구","baseball 숫자 야구 게임 스트라이크"],["cconv","🌈 색상 변환","color hex rgb hsl 색상 변환 컬러"],
 ["memo","📝 메모","memo 메모 저장 노트"],["history","🕘 기록","history 기록 저장 로그 백업"]];
-tabs.forEach(([id,t,kw])=>{const b=document.createElement("button"),[ic,...nm]=t.split(" ");b.innerHTML=`<span class="ic">${ic}</span><span>${nm.join(" ")}</span>`;b.onclick=()=>show(id);b.dataset.id=id;b.dataset.kw=(t+" "+kw).toLowerCase();$("nav").append(b)});
+const catOf={};
+[["🎯 추첨",["roulette","dice","coin","number","lotto","team","order","ladder","card","ball","menu"]],["🎮 게임",["rps","react","typing","mental","baseball"]],["🧮 계산",["calc","unit","dutch","bmi","dates","percent","base"]],["🏠 생활",["pomo","timer","todo","clock","dday","score","memo","breath"]],["🛠 텍스트·개발",["pw","color","cconv","count","text","uuid"]],["🕘 기록",["history"]]].forEach(([c,l])=>l.forEach(i=>catOf[i]=c));
+let favs=store.get("favs",[]),recent=store.get("recent",[]),chip="전체";
+function renderChips(){
+  const cs=["전체","★ 즐겨찾기","🕑 최근",...new Set(Object.values(catOf))];
+  $("chips").innerHTML="";
+  cs.forEach(c=>{const b=document.createElement("button");b.textContent=c;b.className=c===chip?"on":"";b.onclick=()=>{chip=c;renderChips();renderTiles()};$("chips").append(b)});
+}
+function renderTiles(){
+  const q=$("search").value.trim().toLowerCase();
+  let l=tabs.filter(([id,t,kw])=>(t+" "+kw).toLowerCase().includes(q));
+  if(chip==="★ 즐겨찾기")l=l.filter(([id])=>favs.includes(id));
+  else if(chip==="🕑 최근")l=recent.map(id=>l.find(t=>t[0]===id)).filter(Boolean);
+  else if(chip!=="전체")l=l.filter(([id])=>catOf[id]===chip);
+  if(chip!=="🕑 최근")l=[...l.filter(([id])=>favs.includes(id)),...l.filter(([id])=>!favs.includes(id))];
+  $("nav").innerHTML="";
+  if(!l.length)$("nav").innerHTML='<div class="empty">결과가 없습니다</div>';
+  l.forEach(([id,t])=>{
+    const b=document.createElement("button"),[ic,...nm]=t.split(" ");
+    b.innerHTML=`<span class="star ${favs.includes(id)?"on":""}" title="즐겨찾기">★</span><span class="ic">${ic}</span><span>${nm.join(" ")}</span>`;
+    b.onclick=e=>{
+      if(e.target.classList.contains("star")){favs=favs.includes(id)?favs.filter(x=>x!==id):[...favs,id];store.set("favs",favs);renderTiles();return}
+      show(id);
+    };
+    b.dataset.id=id;$("nav").append(b);
+  });
+}
+function toast(m){const t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove("on"),1200)}
 function show(id){
   tabs.forEach(([i])=>$(i).classList.toggle("on",i===id));
   const home=!id;
-  $("nav").classList.toggle("hide",!home);$("search").classList.toggle("hide",!home);$("bar").classList.toggle("on",!home);
+  $("nav").classList.toggle("hide",!home);$("search").classList.toggle("hide",!home);$("chips").classList.toggle("hide",!home);$("bar").classList.toggle("on",!home);
+  if(!home){recent=[id,...recent.filter(x=>x!==id)].slice(0,8);store.set("recent",recent)}else renderTiles();
   if(!home)$("barname").textContent=tabs.find(t=>t[0]===id)[1];
   if(id==="history")renderHistory();
   history.replaceState(null,"",home?"#":"#"+id);
 }
 $("back").onclick=()=>show(null);
-document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("bar").classList.contains("on")===false)show(null)});
-$("search").oninput=e=>{const q=e.target.value.trim().toLowerCase();[...$("nav").children].forEach(b=>b.style.display=b.dataset.kw.includes(q)?"":"none")};
-$("search").onkeydown=e=>{if(e.key==="Enter"){const b=[...$("nav").children].find(b=>b.style.display!=="none");if(b)b.click()}};
+document.addEventListener("keydown",e=>{
+  const typing=/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName);
+  if(e.key==="Escape"&&$("bar").classList.contains("on"))show(null);
+  else if(e.key==="/"&&!typing&&!$("bar").classList.contains("on")){e.preventDefault();$("search").focus()}
+});
+$("search").oninput=renderTiles;
+$("search").onkeydown=e=>{if(e.key==="Enter"){const b=$("nav").querySelector("button");if(b)b.click()}};
+renderChips();
+document.addEventListener("click",e=>{const el=e.target.closest(".big,.mid");if(el&&!el.querySelector("button,input")&&el.textContent.trim()){copy(el.textContent.trim());toast("📋 복사됨")}});
+if(store.get("light",false))document.body.classList.add("light");
+$("theme").onclick=()=>store.set("light",document.body.classList.toggle("light"));
 
 // 입력값 자동 저장/복원
 document.querySelectorAll("main input[id],main textarea[id]").forEach(el=>{
-  if(el.id==="hsearch")return;
+  if(el.id==="hsearch"||el.dataset.nosave!==undefined)return;
   const k="in_"+el.id,chk=el.type==="checkbox",v=store.get(k,null);
   if(v!==null){chk?el.checked=v:el.value=v}
   el.addEventListener("input",()=>store.set(k,chk?el.checked:el.value));
@@ -347,7 +470,7 @@ $("droll").onclick=()=>{
 // 동전
 let coin=store.get("coin",[0,0]);
 const coinShow=()=>$("cstat").textContent=`앞 ${coin[0]} / 뒤 ${coin[1]}`;coinShow();
-$("cflip").onclick=()=>{const h=rnd(2)===0;coin[h?0:1]++;store.set("coin",coin);$("cres").textContent=h?"🪙 앞면":"🪙 뒷면";coinShow();log("동전",h?"앞면":"뒷면")};
+$("cflip").onclick=()=>{const h=rnd(2)===0;coin[h?0:1]++;store.set("coin",coin);const r=$("cres");r.innerHTML=`<span class="flip">${h?"🪙 앞면":"🪙 뒷면"}</span>`;coinShow();log("동전",h?"앞면":"뒷면")};
 $("creset").onclick=()=>{coin=[0,0];store.set("coin",coin);coinShow()};
 
 // 숫자
@@ -364,9 +487,9 @@ $("ngen").onclick=()=>{
 // 로또
 const col=n=>n<=10?"#fbc400":n<=20?"#69c8f2":n<=30?"#ff7272":n<=40?"#aaa":"#b0d840";
 $("lgen").onclick=()=>{
-  const c=Math.min(+$("lcnt").value||1,20),games=Array.from({length:c},()=>shuffle(Array.from({length:45},(_,i)=>i+1)).slice(0,6).sort((a,b)=>a-b));
-  $("lres").innerHTML=games.map(g=>g.map(n=>`<span class="ball" style="background:${col(n)}">${n}</span>`).join("")+"<br>").join("");
-  log("로또",games.map(g=>g.join(" ")).join(" | "));
+  const c=Math.min(+$("lcnt").value||1,20),games=Array.from({length:c},()=>{const s=shuffle(Array.from({length:45},(_,i)=>i+1));return[...s.slice(0,6).sort((a,b)=>a-b),s[6]]});
+  $("lres").innerHTML=games.map(g=>g.map((n,i)=>`<span class="ball${i===6?" bonus":""}" style="background:${col(n)}">${n}</span>`).join("")+"<br>").join("");
+  log("로또",games.map(g=>g.slice(0,6).join(" ")+" +"+g[6]).join(" | "));
 };
 
 // 팀 나누기
@@ -582,6 +705,129 @@ $("bval").addEventListener("input",base);$("bfrom").addEventListener("change",()
 // UUID
 $("uugo").onclick=()=>{$("uures").textContent=crypto.randomUUID();};
 $("uucopy").onclick=()=>copy($("uures").textContent);
+
+// 주사위 프리셋
+[4,6,8,10,12,20,100].forEach(n=>{const b=document.createElement("button");b.className="btn sub";b.textContent="d"+n;b.onclick=()=>{$("ds").value=n;$("ds").dispatchEvent(new Event("input"))};$("dpre").append(b)});
+
+// 백업 복구
+$("himp").onchange=async e=>{
+  try{const o=JSON.parse(await e.target.files[0].text());let n=0;
+    Object.entries(o).forEach(([k,v])=>{if(k.startsWith("tk_")&&typeof v==="string"){localStorage.setItem(k,v);n++}});
+    toast(`${n}개 항목 복구`);setTimeout(()=>location.reload(),700)}
+  catch{toast("⚠️ 올바른 백업 파일이 아닙니다")}
+};
+
+// 타이머/스톱워치
+let tmid=null,tmStart=0,swMode=false,laps=[];
+const tfmt=ms=>{ms=Math.max(0,ms);const s=ms/1000;return String(Math.floor(s/60)).padStart(2,"0")+":"+(s%60).toFixed(1).padStart(4,"0")};
+function trun(fn){clearInterval(tmid);tmStart=performance.now();tmid=setInterval(()=>fn(performance.now()-tmStart),100)}
+$("tstart").onclick=()=>{
+  swMode=false;laps=[];$("laps").innerHTML="";
+  const total=((+$("tmin").value||0)*60+(+$("tsec").value||0))*1000;
+  trun(e=>{$("tdisp").textContent=tfmt(total-e);if(e>=total){clearInterval(tmid);$("tdisp").textContent="⏰ 종료!";beep();log("타이머",tfmt(total)+" 종료")}});
+};
+$("swstart").onclick=()=>{swMode=true;laps=[];$("laps").innerHTML="";trun(e=>$("tdisp").textContent=tfmt(e))};
+$("tlap").onclick=()=>{if(!swMode||!tmid)return;laps.push(performance.now()-tmStart);$("laps").innerHTML=laps.map((l,i)=>`<div class="item"><b>랩 ${i+1}</b><span>${tfmt(l)} <small>(+${tfmt(l-(laps[i-1]||0))})</small></span></div>`).reverse().join("")};
+$("tstop").onclick=()=>{clearInterval(tmid);tmid=null;laps=[];$("laps").innerHTML="";$("tdisp").textContent="00:00.0"};
+
+// 메뉴 추천
+const menus={한식:["김치찌개","된장찌개","비빔밥","불고기","삼겹살","순두부찌개","제육볶음","갈비탕","냉면","칼국수"],중식:["짜장면","짬뽕","탕수육","마라탕","볶음밥","양꼬치","깐풍기"],일식:["초밥","라멘","돈카츠","우동","규동","연어덮밥","오코노미야키"],양식:["파스타","피자","스테이크","햄버거","리조또","샐러드","샌드위치"],분식:["떡볶이","김밥","라면","순대","튀김","오뎅"],야식:["치킨","족발","보쌈","곱창","닭발","피자","회"],카페:["아메리카노","카페라테","딸기라떼","녹차라떼","아이스티","에이드","스무디"]};
+$("mncat").add(new Option("전체","전체"));Object.keys(menus).forEach(k=>$("mncat").add(new Option(k,k)));
+{const v=store.get("in_mncat",null);if(v)$("mncat").value=v}
+$("mncat").onchange=()=>store.set("in_mncat",$("mncat").value);
+const menuList=()=>$("mncat").value==="전체"?Object.values(menus).flat():menus[$("mncat").value];
+$("mngo").onclick=()=>{const l=menuList(),m=l[rnd(l.length)];$("mnres").textContent="😋 "+m;log("메뉴",m)};
+$("mnroul").onclick=()=>{$("ritems").value=[...new Set(menuList())].join("\n");$("ritems").dispatchEvent(new Event("input"));draw();show("roulette")};
+
+// 타자 연습
+const sents=["가는 말이 고와야 오는 말이 곱다","천 리 길도 한 걸음부터","낮말은 새가 듣고 밤말은 쥐가 듣는다","티끌 모아 태산","백지장도 맞들면 낫다","원숭이도 나무에서 떨어진다","소 잃고 외양간 고친다","세 살 버릇 여든까지 간다","사공이 많으면 배가 산으로 간다","고래 싸움에 새우 등 터진다","호랑이도 제 말 하면 온다","우물 안 개구리"];
+let tyTarget="",tyT0=0;
+const tyBest=()=>{const b=store.get("tybest",0);$("tybest").textContent=b?`최고 기록: ${b}타/분`:""};
+function tyNew(){tyTarget=sents[rnd(sents.length)];$("typrompt").textContent=tyTarget;$("tyin").value="";$("tyres").textContent="";tyT0=0;tyBest()}
+$("tyin").addEventListener("input",()=>{
+  const v=$("tyin").value;if(!tyT0)tyT0=performance.now();
+  if(v.length>=tyTarget.length){
+    const min=(performance.now()-tyT0)/60000,ok=[...tyTarget].filter((c,i)=>v[i]===c).length,acc=Math.round(ok/tyTarget.length*100),cpm=Math.round(tyTarget.length/min);
+    $("tyres").innerHTML=`<b>${cpm}</b>타/분 · 정확도 <b>${acc}%</b>`;log("타자",`${cpm}타/분, 정확도 ${acc}%`);
+    if(acc>=90&&cpm>store.get("tybest",0)){store.set("tybest",cpm);tyBest()}
+    tyT0=0;$("tyin").value="";setTimeout(()=>{if(!$("tyin").value){tyNew();$("tyres").innerHTML=`<b>${cpm}</b>타/분 · 정확도 <b>${acc}%</b>`}},1200);
+  }
+});
+$("tynew").onclick=tyNew;tyNew();
+
+// 암산 퀴즈
+let mm={n:0,ok:0,t0:0,ans:0};
+function mmQ(){
+  const L=+$("mmlvl").value,r=n=>1+rnd(n),op=["+","-","×"][rnd(L===1?2:3)];let a,b,ans;
+  const mx=[0,20,100,500][L];
+  if(op==="×"){a=r(L===2?12:30);b=r(L===2?12:15);ans=a*b}else{a=r(mx);b=r(mx);if(op==="-"&&b>a)[a,b]=[b,a];ans=op==="+"?a+b:a-b}
+  mm.ans=ans;$("mmq").textContent=`${a} ${op} ${b} = ?`;$("mma").value="";$("mma").focus();
+}
+function mmStart(){mm={n:0,ok:0,t0:performance.now(),ans:0};$("mmstat").textContent="";mmQ()}
+$("mmnew").onclick=mmStart;$("mmlvl").addEventListener("change",mmStart);
+$("mma").addEventListener("keydown",e=>{
+  if(e.key!=="Enter"||$("mma").value===""||mm.n>=10)return;
+  mm.n++;if(+$("mma").value===mm.ans)mm.ok++;
+  if(mm.n>=10){const s=((performance.now()-mm.t0)/1000).toFixed(1);$("mmq").textContent=`🏁 ${mm.ok}/10 · ${s}초`;$("mmstat").textContent="새로 시작을 눌러 다시 도전하세요";log("암산",`${mm.ok}/10 정답, ${s}초`);$("mma").value="";mm.n=99;return}
+  $("mmstat").innerHTML=`<span class="${+$("mma").value===mm.ans?"ok":"no"}">${+$("mma").value===mm.ans?"정답!":"오답 (정답 "+mm.ans+")"}</span> · ${mm.n}/10`;mmQ();
+});
+mmStart();
+
+// 퍼센트
+const pcn=(n,d=4)=>isFinite(n)?+n.toFixed(d):"-";
+function pct(){
+  const v=id=>+$(id).value;
+  $("pc1r").textContent=pcn(v("pc1a")*v("pc1b")/100);
+  $("pc2r").textContent=pcn(v("pc2a")/v("pc2b")*100);
+  $("pc3r").textContent=pcn(v("pc3a")*(1+v("pc3b")/100),2);$("pc3s").textContent=pcn(v("pc3a")*(1-v("pc3b")/100),2);
+}
+["pc1a","pc1b","pc2a","pc2b","pc3a","pc3b"].forEach(i=>$(i).addEventListener("input",pct));pct();
+
+// 호흡 가이드
+let brTok=0;
+async function brLoop(){
+  const my=++brTok,wait=ms=>new Promise(r=>setTimeout(r,ms)),c=$("brc");let n=0;
+  const step=async(txt,sec,scale)=>{if(my!==brTok)return false;c.textContent=txt;c.style.transitionDuration=sec+"s";c.style.transform=`scale(${scale})`;await wait(sec*1000);return my===brTok};
+  while(my===brTok){
+    if(!await step("들이쉬기 4",4,1.5))break;
+    if(!await step("참기 7",7,1.5))break;
+    if(!await step("내쉬기 8",8,1))break;
+    $("brcnt").textContent=`${++n}회 완료`;
+  }
+}
+$("brgo").onclick=brLoop;
+$("brstop").onclick=()=>{brTok++;$("brc").textContent="준비";$("brc").style.transform="scale(1)"};
+
+// 숫자 야구
+let bbSecret=[],bbTries=0;
+function bbNew(){bbSecret=shuffle([1,2,3,4,5,6,7,8,9]).slice(0,3);bbTries=0;$("bblist").innerHTML="";$("bbmsg").textContent="서로 다른 숫자 3개(1~9)를 맞혀보세요";$("bbin").value=""}
+function bbGuess(){
+  const g=$("bbin").value.trim();
+  if(!/^[1-9]{3}$/.test(g)||new Set(g).size<3){$("bbmsg").textContent="⚠️ 서로 다른 1~9 숫자 3개를 입력하세요";return}
+  if(bbSecret.length===0)return;
+  const d=[...g].map(Number);let s=0,b=0;d.forEach((x,i)=>{if(x===bbSecret[i])s++;else if(bbSecret.includes(x))b++});
+  bbTries++;$("bblist").insertAdjacentHTML("afterbegin",`<div class="item"><b>${g}</b><span>${s}S ${b}B${!s&&!b?" · OUT":""}</span></div>`);$("bbin").value="";
+  if(s===3){$("bbmsg").textContent=`🎉 ${bbTries}번 만에 정답!`;log("숫자야구",`${bbTries}번 만에 정답`);bbSecret=[]}
+}
+$("bbgo").onclick=bbGuess;$("bbin").addEventListener("keydown",e=>{if(e.key==="Enter")bbGuess()});$("bbnew").onclick=bbNew;bbNew();
+
+// 색상 변환
+function hsl(r,g,b){r/=255;g/=255;b/=255;const mx=Math.max(r,g,b),mn=Math.min(r,g,b),l=(mx+mn)/2,d=mx-mn;let h=0,s=0;
+  if(d){s=d/(1-Math.abs(2*l-1));h=mx===r?((g-b)/d)%6:mx===g?(b-r)/d+2:(r-g)/d+4;h=Math.round((h*60+360)%360)}return[h,Math.round(s*100),Math.round(l*100)]}
+function ccParse(s){
+  s=s.trim();let m=s.match(/^#?([0-9a-f]{3}|[0-9a-f]{6})$/i);
+  if(m){let h=m[1];if(h.length===3)h=[...h].map(c=>c+c).join("");return[0,2,4].map(i=>parseInt(h.slice(i,i+2),16))}
+  m=s.match(/^(?:rgb\()?\s*(\d{1,3})\s*[, ]\s*(\d{1,3})\s*[, ]\s*(\d{1,3})\s*\)?$/i);
+  return m&&m.slice(1).every(x=>x<=255)?m.slice(1).map(Number):null;
+}
+function cc(src){
+  const rgb=ccParse($("cctext").value);if(!rgb){$("ccout").textContent="⚠️ 형식을 확인하세요";return}
+  const hex="#"+rgb.map(x=>x.toString(16).padStart(2,"0")).join("").toUpperCase(),[h,s,l]=hsl(...rgb);
+  $("ccsw").style.background=hex;if(src!=="pick")$("ccpick").value=hex.toLowerCase();
+  $("ccout").innerHTML=`${hex}<br>rgb(${rgb.join(", ")})<br>hsl(${h}, ${s}%, ${l}%)`;
+}
+$("cctext").addEventListener("input",()=>cc());
+$("ccpick").addEventListener("input",()=>{$("cctext").value=$("ccpick").value;$("cctext").dispatchEvent(new Event("input"))});cc();
 
 show(tabs.some(t=>"#"+t[0]===location.hash)?location.hash.slice(1):null);
 </script>
