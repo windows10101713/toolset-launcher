@@ -1,4 +1,4 @@
-const CACHE = "toolset-v1";
+const CACHE = "toolset-v2";
 const FILES = ["./", "index.html", "icon.svg", "manifest.webmanifest"];
 
 self.addEventListener("install", e => {
@@ -26,3 +26,4 @@ self.addEventListener("fetch", e => {
       .catch(() => caches.match(e.request))
   );
 });
+

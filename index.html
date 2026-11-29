@@ -430,6 +430,51 @@ GBP 1750</textarea>
   <div class="mid" id="moout" style="font-family:monospace"></div>
 </section>
 
+<section id="korkey">
+  <textarea id="hkin" rows="4" placeholder="한/영 키를 잘못 눌러 입력한 글자 예: gksrmf  /  ㅗ디ㅣㅐ"></textarea>
+  <div class="row"><button class="btn" id="hke">영타 → 한글</button><button class="btn sub" id="hkk">한글 → 영타</button></div>
+  <textarea id="hkout" rows="4" placeholder="결과" readonly></textarea>
+  <div class="row"><button class="btn sub" id="hkcopy">결과 복사</button></div>
+</section>
+
+<section id="numkr">
+  <input type="text" id="nkin" placeholder="숫자(1234567890) 또는 한글(삼천오백만)" inputmode="text">
+  <div class="mid" id="nkout" style="line-height:1.8"></div>
+  <small>숫자는 최대 24자리까지 지원합니다.</small>
+</section>
+
+<section id="roman">
+  <input type="text" id="rmin" placeholder="숫자(1~3999) 또는 로마 숫자(MCMXCIV)">
+  <div class="big" id="rmout"></div>
+</section>
+
+<section id="csv">
+  <textarea id="csvin" rows="7" placeholder="CSV (첫 줄은 헤더) 또는 JSON 배열을 붙여넣으세요"></textarea>
+  <div class="row"><button class="btn" id="csv2j">CSV → JSON</button><button class="btn sub" id="j2csv">JSON → CSV</button></div>
+  <textarea id="csvout" rows="7" placeholder="결과" readonly></textarea>
+  <div class="row"><button class="btn sub" id="csvcopy">결과 복사</button></div>
+</section>
+
+<section id="tzconv">
+  <div class="row"><input type="datetime-local" id="tzdt"> <select id="tzfrom"></select></div>
+  <div id="tzres"></div>
+</section>
+
+<section id="wage">
+  <div class="row"><select id="wgbase"><option value="y">연봉</option><option value="m">월급</option><option value="h">시급</option></select>
+  <input type="number" id="wgamt" value="36000000" style="width:150px"> 원 · 주 <input type="number" id="wgh" value="40" min="1" max="60"> 시간</div>
+  <div class="mid" id="wgres" style="line-height:1.9"></div>
+  <small>세전 금액이며, 주 15시간 이상이면 주휴수당 포함으로 월 환산 시간을 계산합니다.</small>
+</section>
+
+<section id="cal">
+  <div class="row">양력 <input type="date" id="cadate"></div>
+  <div class="mid" id="cares" style="text-align:left;line-height:1.9;font-size:1.1rem"></div>
+  <hr style="border-color:#3a4060;margin:18px 0">
+  <div class="row">음력 → 양력 : <input type="number" id="calY" value="2025" style="width:90px">년 <input type="number" id="calM" value="1" min="1" max="12">월 <input type="number" id="calD" value="1" min="1" max="30">일 <label><input type="checkbox" id="calLeap"> 윤달</label></div>
+  <div class="mid" id="calRes"></div>
+</section>
+
 </main>
 <script>
 const $=id=>document.getElementById(id);
@@ -452,10 +497,13 @@ const tabs=[["roulette","🎡 룰렛","roulette spin 돌림판 추첨"],["dice",
 ["pick","🎴 제비뽑기","pick card 제비뽑기 카드 당첨 뽑기 꽝"],["nick","🏷️ 닉네임","nickname 닉네임 이름 생성 랜덤"],["counter","🔘 카운터","counter 카운터 횟수 세기 탭"],["memory","🧩 짝맞추기","memory 짝맞추기 카드 게임 기억력"],
 ["ttt","⭕ 틱택토","tictactoe 틱택토 오목 게임 삼목"],["balance","⚖️ 밸런스 게임","balance 밸런스 게임 선택 질문 vs"],["loan","🏦 이자 계산","loan interest 이자 대출 예금 적금 금리"],["fx","💱 환율","exchange 환율 달러 엔 유로 환전"],
 ["adddate","➕ 날짜 더하기","date add 날짜 더하기 며칠 후 100일 기념일"],["regex","🔍 정규식","regex 정규식 패턴 테스트"],["hash","#️⃣ 해시","hash sha 해시 sha256 암호"],["epoch","🕰️ 타임스탬프","epoch unix timestamp 타임스탬프 유닉스 시간"],["morse","📡 모스부호","morse 모스 부호 변환"],
+["korkey","⌨️ 한영 변환","korean english keyboard 한영 변환 영타 한타 오타 키보드"],["numkr","💴 숫자 한글","number korean 숫자 한글 금액 읽기 만 억 일금"],["roman","🏛️ 로마 숫자","roman numeral 로마 숫자 변환"],["csv","📊 CSV↔JSON","csv json 변환 표 데이터"],
+["tzconv","🌐 시간대 변환","timezone convert 시간대 변환 시차 시간 미팅"],["wage","💼 급여 변환","wage salary 급여 연봉 월급 시급 변환 주휴"],["cal","🗓️ 달력 변환","calendar lunar 달력 음력 양력 불기 단기 윤달 변환"],
 ["memo","📝 메모","memo 메모 저장 노트"],["history","🕘 기록","history 기록 저장 로그 백업"]];
 const catOf={};
 [["🎯 추첨",["roulette","dice","coin","number","lotto","team","order","ladder","card","ball","menu"]],["🎮 게임",["rps","react","typing","mental","baseball"]],["🧮 계산",["calc","unit","dutch","bmi","dates","percent","base"]],["🏠 생활",["pomo","timer","todo","clock","dday","score","memo","breath"]],["🛠 텍스트·개발",["pw","color","cconv","count","text","uuid"]],["🕘 기록",["history"]]].forEach(([c,l])=>l.forEach(i=>catOf[i]=c));
 [["🎯 추첨",["pick","nick"]],["🎮 게임",["memory","ttt","balance"]],["🧮 계산",["loan","fx","adddate"]],["🏠 생활",["counter"]],["🛠 텍스트·개발",["regex","hash","epoch","morse"]]].forEach(([c,l])=>l.forEach(i=>catOf[i]=c));
+[["🔄 변환기",["unit","text","base","cconv","epoch","morse","korkey","numkr","roman","csv","tzconv","wage","cal","color"]]].forEach(([c,l])=>l.forEach(i=>catOf[i]=c));
 let favs=store.get("favs",[]),recent=store.get("recent",[]),chip="전체";
 function renderChips(){
   const cs=["전체","★ 즐겨찾기","🕑 최근",...new Set(Object.values(catOf))];
@@ -713,7 +761,12 @@ const units={길이:{mm:.001,cm:.01,m:1,km:1000,inch:.0254,ft:.3048,yard:.9144,m
 면적:{"㎡":1,"평":3.305785,"㎢":1e6,ha:1e4,acre:4046.856},
 데이터:{B:1,KB:1024,MB:1048576,GB:1073741824,TB:1099511627776},
 속도:{"m/s":1,"km/h":1/3.6,mph:.44704,knot:.514444},
-온도:{"°C":0,"°F":0,K:0}};
+온도:{"°C":0,"°F":0,K:0},
+시간:{초:1,분:60,시간:3600,일:86400,주:604800,"월(30일)":2592000,"년(365일)":31536000},
+압력:{Pa:1,kPa:1000,bar:1e5,atm:101325,psi:6894.757,mmHg:133.322},
+에너지:{J:1,kJ:1000,kcal:4184,Wh:3600,kWh:3.6e6},
+전력:{W:1,kW:1000,"PS(마력)":735.499,hp:745.7},
+각도:{"도(°)":1,rad:57.29577951,grad:.9,회전:360}};
 Object.keys(units).forEach(k=>$("ucat").add(new Option(k,k)));
 function fillUnits(keep){
   const u=Object.keys(units[$("ucat").value]);
@@ -804,7 +857,14 @@ clk();setInterval(()=>{if($("clock").classList.contains("on"))clk()},1000);
 // 텍스트 변환
 const b64e=s=>btoa(String.fromCharCode(...new TextEncoder().encode(s))),b64d=s=>new TextDecoder().decode(Uint8Array.from(atob(s),c=>c.charCodeAt(0)));
 const tools={"대문자":s=>s.toUpperCase(),"소문자":s=>s.toLowerCase(),"뒤집기":s=>[...s].reverse().join(""),"Base64 인코딩":b64e,"Base64 디코딩":b64d,"URL 인코딩":encodeURIComponent,"URL 디코딩":decodeURIComponent,
-"JSON 정리":s=>JSON.stringify(JSON.parse(s),null,2),"줄 정렬":s=>s.split("\n").sort((a,b)=>a.localeCompare(b,"ko")).join("\n"),"중복 줄 제거":s=>[...new Set(s.split("\n"))].join("\n"),"공백 제거":s=>s.replace(/\s+/g," ").trim()};
+"JSON 정리":s=>JSON.stringify(JSON.parse(s),null,2),"줄 정렬":s=>s.split("\n").sort((a,b)=>a.localeCompare(b,"ko")).join("\n"),"중복 줄 제거":s=>[...new Set(s.split("\n"))].join("\n"),"공백 제거":s=>s.replace(/\s+/g," ").trim(),
+"camelCase":s=>words(s).map((w,i)=>i?w[0].toUpperCase()+w.slice(1):w).join(""),"PascalCase":s=>words(s).map(w=>w[0].toUpperCase()+w.slice(1)).join(""),"snake_case":s=>words(s).join("_"),"kebab-case":s=>words(s).join("-"),"Title Case":s=>words(s).map(w=>w[0].toUpperCase()+w.slice(1)).join(" "),
+"HTML 인코딩":s=>s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])),"HTML 디코딩":s=>{const t=document.createElement("textarea");t.innerHTML=s;return t.value},
+"유니코드 이스케이프":s=>[...s].map(c=>c.codePointAt(0)>127?"\\u"+c.charCodeAt(0).toString(16).padStart(4,"0"):c).join(""),"유니코드 복원":s=>s.replace(/\\u([0-9a-f]{4})/gi,(_,h)=>String.fromCharCode(parseInt(h,16))),
+"텍스트→이진":s=>[...new TextEncoder().encode(s)].map(b=>b.toString(2).padStart(8,"0")).join(" "),"이진→텍스트":s=>new TextDecoder().decode(Uint8Array.from(s.trim().split(/\s+/),b=>parseInt(b,2))),
+"텍스트→16진":s=>[...new TextEncoder().encode(s)].map(b=>b.toString(16).padStart(2,"0")).join(" "),"16진→텍스트":s=>new TextDecoder().decode(Uint8Array.from(s.trim().split(/\s+/),b=>parseInt(b,16))),
+"줄바꿈 제거":s=>s.replace(/\r?\n/g," "),"숫자만 추출":s=>(s.match(/-?\d+(\.\d+)?/g)||[]).join("\n"),"한 글자씩 줄바꿈":s=>[...s].join("\n")};
+function words(s){return s.replace(/([a-z0-9])([A-Z])/g,"$1 $2").split(/[^A-Za-z0-9가-힣]+/).filter(Boolean).map(w=>w.toLowerCase())}
 Object.entries(tools).forEach(([n,f])=>{const b=document.createElement("button");b.className="btn sub";b.textContent=n;b.onclick=()=>{try{$("tout").value=f($("tin").value)}catch{$("tout").value="⚠️ 변환할 수 없는 입력입니다"}};$("tbtns").append(b)});
 $("tcopy").onclick=()=>copy($("tout").value);
 $("tswap").onclick=()=>{$("tin").value=$("tout").value;$("tin").dispatchEvent(new Event("input"))};
@@ -1088,6 +1148,167 @@ const mc={A:".-",B:"-...",C:"-.-.",D:"-..",E:".",F:"..-.",G:"--.",H:"....",I:"..
 const mrev=Object.fromEntries(Object.entries(mc).map(([k,v])=>[v,k]));
 $("moenc").onclick=()=>$("moout").textContent=[...$("moin").value.toUpperCase()].map(c=>c===" "?"/":mc[c]||"").filter(Boolean).join(" ");
 $("modec").onclick=()=>$("moout").textContent=$("moin").value.trim().split(/\s*\/\s*/).map(w=>w.split(/\s+/).map(c=>mrev[c]||"?").join("")).join(" ");
+
+// 한영 변환 (두벌식)
+const CHO=[..."ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ"],JUNG=[..."ㅏㅐㅑㅒㅓㅔㅕㅖㅗㅘㅙㅚㅛㅜㅝㅞㅟㅠㅡㅢㅣ"],JONG=["",..."ㄱㄲㄳㄴㄵㄶㄷㄹㄺㄻㄼㄽㄾㄿㅀㅁㅂㅄㅅㅆㅇㅈㅊㅋㅌㅍㅎ"];
+const E2J={},J2E={};
+for(const s of["qㅂwㅈeㄷrㄱtㅅyㅛuㅕiㅑoㅐpㅔaㅁsㄴdㅇfㄹgㅎhㅗjㅓkㅏlㅣzㅋxㅌcㅊvㅍbㅠnㅜmㅡ","QㅃWㅉEㄸRㄲTㅆOㅒPㅖ"])for(let i=0;i<s.length;i+=2){E2J[s[i]]=s[i+1];J2E[s[i+1]]=s[i]}
+Object.assign(J2E,{"ㅘ":"hk","ㅙ":"ho","ㅚ":"hl","ㅝ":"nj","ㅞ":"np","ㅟ":"nl","ㅢ":"ml","ㄳ":"rt","ㄵ":"sw","ㄶ":"sg","ㄺ":"fr","ㄻ":"fa","ㄼ":"fq","ㄽ":"ft","ㄾ":"fx","ㄿ":"fv","ㅀ":"fg","ㅄ":"qt"});
+const VCOMB={"ㅗㅏ":"ㅘ","ㅗㅐ":"ㅙ","ㅗㅣ":"ㅚ","ㅜㅓ":"ㅝ","ㅜㅔ":"ㅞ","ㅜㅣ":"ㅟ","ㅡㅣ":"ㅢ"};
+const JCOMB={"ㄱㅅ":"ㄳ","ㄴㅈ":"ㄵ","ㄴㅎ":"ㄶ","ㄹㄱ":"ㄺ","ㄹㅁ":"ㄻ","ㄹㅂ":"ㄼ","ㄹㅅ":"ㄽ","ㄹㅌ":"ㄾ","ㄹㅍ":"ㄿ","ㄹㅎ":"ㅀ","ㅂㅅ":"ㅄ"};
+const JSPLIT=Object.fromEntries(Object.entries(JCOMB).map(([k,v])=>[v,[...k]]));
+const hcomp=(c,v,f)=>String.fromCharCode(0xAC00+(CHO.indexOf(c)*21+JUNG.indexOf(v))*28+JONG.indexOf(f||""));
+function e2k(s){
+  let out="",c="",v="",f="";
+  const flush=()=>{out+=c&&v?hcomp(c,v,f):c+v+f;c=v=f=""};
+  for(const ch of s){
+    const j=E2J[ch];
+    if(!j){flush();out+=ch;continue}
+    if(JUNG.includes(j)){
+      if(!c&&!v)out+=j;
+      else if(!v)v=j;
+      else if(!f){const cb=VCOMB[v+j];if(cb)v=cb;else{flush();out+=j}}
+      else{const sp=JSPLIT[f],keep=sp?sp[0]:"",nc=sp?sp[1]:f;f=keep;flush();c=nc;v=j}
+    }else{
+      if(!c&&!v)c=j;
+      else if(!v){flush();c=j}
+      else if(!f){if(JONG.includes(j))f=j;else{flush();c=j}}
+      else{const cb=JCOMB[f+j];if(cb)f=cb;else{flush();c=j}}
+    }
+  }
+  flush();return out;
+}
+function k2e(s){
+  return[...s].map(ch=>{
+    const n=ch.charCodeAt(0)-0xAC00;
+    if(n>=0&&n<11172)return[CHO[Math.floor(n/588)],JUNG[Math.floor(n%588/28)],JONG[n%28]].map(j=>J2E[j]||"").join("");
+    return J2E[ch]||ch;
+  }).join("");
+}
+$("hke").onclick=()=>$("hkout").value=e2k($("hkin").value);
+$("hkk").onclick=()=>$("hkout").value=k2e($("hkin").value);
+$("hkcopy").onclick=()=>{copy($("hkout").value);toast("📋 복사됨")};
+
+// 숫자 ↔ 한글
+const KD="영일이삼사오육칠팔구",KS=["","십","백","천"],KB=["","만","억","조","경","해"],KBV=[1n,10n**4n,10n**8n,10n**12n,10n**16n,10n**20n];
+function numKo(str){
+  str=str.replace(/^0+(?=\d)/,"");if(str==="0")return["영","0"];
+  const g=[];for(let i=str.length;i>0;i-=4)g.unshift(str.slice(Math.max(0,i-4),i));
+  const read=[],unit=[];
+  g.forEach((x,gi)=>{
+    const idx=g.length-1-gi;let s="";
+    [...x.padStart(4,"0")].forEach((d,i)=>{d=+d;if(!d)return;const u=KS[3-i];s+=(d===1&&u?"":KD[d])+u});
+    if(!s)return;
+    unit.push(`${(+x).toLocaleString()}${KB[idx]}`);
+    read.push((s==="일"&&idx===1?"":s)+KB[idx]);
+  });
+  return[read.join(" "),unit.join(" ")];
+}
+function koNum(s){
+  const D={"영":0,"일":1,"이":2,"삼":3,"사":4,"오":5,"육":6,"칠":7,"팔":8,"구":9},U={"십":10n,"백":100n,"천":1000n},B={"만":KBV[1],"억":KBV[2],"조":KBV[3],"경":KBV[4],"해":KBV[5]};
+  let total=0n,sec=0n,num=0n,any=false;
+  for(const ch of s.replace(/[\s,원]/g,"")){
+    if(ch in D){num=num*(/\d/.test(ch)?10n:1n)+BigInt(D[ch]);any=true}
+    else if(/\d/.test(ch)){num=num*10n+BigInt(ch);any=true}
+    else if(ch in U){sec+=(num||1n)*U[ch];num=0n;any=true}
+    else if(ch in B){sec+=num;total+=(sec||1n)*B[ch];sec=0n;num=0n;any=true}
+    else return null;
+  }
+  return any?total+sec+num:null;
+}
+function nkConv(){
+  const s=$("nkin").value.trim();if(!s){$("nkout").textContent="";return}
+  const digits=s.replace(/[,\s원]/g,"");
+  if(/^\d+$/.test(digits)){
+    if(digits.length>24){$("nkout").textContent="⚠️ 24자리까지 지원합니다";return}
+    const[r,u]=numKo(digits);$("nkout").innerHTML=`${esc(r)}<br>${esc(u)}${digits!=="0"?"":""}`;
+  }else{const n=koNum(s);$("nkout").textContent=n===null?"⚠️ 해석할 수 없습니다":n.toLocaleString()}
+}
+$("nkin").addEventListener("input",nkConv);nkConv();
+
+// 로마 숫자
+function toRoman(n){return[[1000,"M"],[900,"CM"],[500,"D"],[400,"CD"],[100,"C"],[90,"XC"],[50,"L"],[40,"XL"],[10,"X"],[9,"IX"],[5,"V"],[4,"IV"],[1,"I"]].reduce((r,[v,s])=>{while(n>=v){r+=s;n-=v}return r},"")}
+function fromRoman(s){const m={I:1,V:5,X:10,L:50,C:100,D:500,M:1000};let t=0;for(let i=0;i<s.length;i++){const a=m[s[i]],b=m[s[i+1]];t+=b>a?-a:a}return t}
+function rm(){
+  const s=$("rmin").value.trim().toUpperCase();if(!s){$("rmout").textContent="";return}
+  if(/^\d+$/.test(s)){const n=+s;$("rmout").textContent=n>=1&&n<=3999?toRoman(n):"1~3999만 가능"}
+  else if(/^M{0,3}(CM|CD|D?C{0,3})(XC|XL|L?X{0,3})(IX|IV|V?I{0,3})$/.test(s))$("rmout").textContent=fromRoman(s);
+  else $("rmout").textContent="⚠️";
+}
+$("rmin").addEventListener("input",rm);rm();
+
+// CSV ↔ JSON
+function csvParse(t){
+  const first=t.split("\n")[0],d=[",","\t",";"].map(c=>[c,first.split(c).length]).sort((a,b)=>b[1]-a[1])[0][0];
+  const rows=[];let row=[],cell="",q=false;
+  for(let i=0;i<t.length;i++){
+    const c=t[i];
+    if(q){if(c==='"'){if(t[i+1]==='"'){cell+='"';i++}else q=false}else cell+=c}
+    else if(c==='"')q=true;
+    else if(c===d){row.push(cell);cell=""}
+    else if(c==="\n"||c==="\r"){if(c==="\r"&&t[i+1]==="\n")i++;row.push(cell);rows.push(row);row=[];cell=""}
+    else cell+=c;
+  }
+  if(cell!==""||row.length){row.push(cell);rows.push(row)}
+  return rows.filter(r=>r.some(x=>x!==""));
+}
+$("csv2j").onclick=()=>{
+  const rows=csvParse($("csvin").value);if(rows.length<1){$("csvout").value="";return}
+  const[h,...b]=rows,val=x=>/^-?(0|[1-9]\d*)(\.\d+)?$/.test(x)?Number(x):x;
+  $("csvout").value=JSON.stringify(b.map(r=>Object.fromEntries(h.map((k,i)=>[k,val(r[i]??"")]))),null,2);
+};
+$("j2csv").onclick=()=>{
+  try{
+    const a=JSON.parse($("csvin").value);if(!Array.isArray(a))throw 0;
+    const esc2=v=>{v=v==null?"":typeof v==="object"?JSON.stringify(v):String(v);return/[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
+    if(a.length&&Array.isArray(a[0])){$("csvout").value=a.map(r=>r.map(esc2).join(",")).join("\n");return}
+    const keys=[...new Set(a.flatMap(o=>Object.keys(o)))];
+    $("csvout").value=[keys.map(esc2).join(","),...a.map(o=>keys.map(k=>esc2(o[k])).join(","))].join("\n");
+  }catch{$("csvout").value="⚠️ JSON 배열이 아닙니다"}
+};
+$("csvcopy").onclick=()=>{copy($("csvout").value);toast("📋 복사됨")};
+
+// 시간대 변환
+const tzWall=(ts,tz)=>{const p=Object.fromEntries(new Intl.DateTimeFormat("en-US",{timeZone:tz,hourCycle:"h23",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",second:"2-digit"}).formatToParts(ts).map(x=>[x.type,x.value]));return Date.UTC(+p.year,+p.month-1,+p.day,+p.hour,+p.minute,+p.second)};
+function wallToUtc(str,tz){
+  const[d,t]=str.split("T"),[y,m,da]=d.split("-").map(Number),[h,mi]=t.split(":").map(Number),g=Date.UTC(y,m-1,da,h,mi);
+  let u=g-(tzWall(g,tz)-g);u=g-(tzWall(u,tz)-u);return u;
+}
+[...zones,["UTC","UTC"]].forEach(([n,z])=>$("tzfrom").add(new Option(n,z)));
+{const v=store.get("in_tzfrom",null);if(v)$("tzfrom").value=v;else $("tzfrom").value="Asia/Seoul"}
+function tzc(){
+  if(!$("tzdt").value){const n=new Date();n.setMinutes(n.getMinutes()-n.getTimezoneOffset());$("tzdt").value=n.toISOString().slice(0,16)}
+  const u=wallToUtc($("tzdt").value,$("tzfrom").value);
+  $("tzres").innerHTML=[...zones,["UTC","UTC"]].map(([n,z])=>`<div class="item"><b>${n}</b><span>${new Intl.DateTimeFormat("ko-KR",{timeZone:z,month:"long",day:"numeric",weekday:"short",hour:"2-digit",minute:"2-digit",hour12:false}).format(u)}</span></div>`).join("");
+}
+$("tzdt").addEventListener("input",tzc);$("tzfrom").addEventListener("change",()=>{store.set("in_tzfrom",$("tzfrom").value);tzc()});tzc();
+
+// 급여 변환
+function wg(){
+  const b=$("wgbase").value,a=+$("wgamt").value,h=+$("wgh").value||40;
+  if(!a){$("wgres").textContent="";return}
+  const mh=(h+(h>=15?h/5:0))*(365/7)/12,hourly=b==="y"?a/12/mh:b==="m"?a/mh:a,f=n=>Math.round(n).toLocaleString()+"원";
+  $("wgres").innerHTML=`시급 <b>${f(hourly)}</b><br>일급 ${f(hourly*h/5)}<br>주급 ${f(hourly*(h+(h>=15?h/5:0)))}<br>월급 ${f(hourly*mh)}<br>연봉 ${f(hourly*mh*12)}`;
+}
+["wgamt","wgh"].forEach(i=>$(i).addEventListener("input",wg));
+$("wgbase").addEventListener("change",()=>{store.set("in_wgbase",$("wgbase").value);wg()});
+{const v=store.get("in_wgbase",null);if(v)$("wgbase").value=v}wg();
+
+// 달력 변환
+const calFmt=(d,c,o)=>new Intl.DateTimeFormat("ko-KR-u-ca-"+c,o).format(d);
+function calc2(){
+  if(!$("cadate").value){const n=new Date();$("cadate").value=`${n.getFullYear()}-${String(n.getMonth()+1).padStart(2,"0")}-${String(n.getDate()).padStart(2,"0")}`}
+  const d=new Date($("cadate").value+"T12:00:00"),L={year:"numeric",month:"long",day:"numeric"};
+  $("cares").innerHTML=`<b>음력</b> ${calFmt(d,"chinese",{dateStyle:"long"})}<br><b>단기</b> ${d.getFullYear()+2333}년<br><b>불기</b> ${calFmt(d,"buddhist",L)}<br><b>일본 연호</b> ${calFmt(d,"japanese",L)}<br><b>중화민국</b> ${calFmt(d,"roc",L)}<br><b>이슬람력</b> ${calFmt(d,"islamic-umalqura",L)}`;
+}
+$("cadate").addEventListener("input",calc2);calc2();
+function lunar2solar(){
+  const Y=+$("calY").value,M=(($("calLeap").checked?"윤":"")+(+$("calM").value)),D=+$("calD").value,p=o=>Object.fromEntries(new Intl.DateTimeFormat("ko-KR-u-ca-chinese",{year:"numeric",month:"numeric",day:"numeric"}).formatToParts(o).map(x=>[x.type,x.value]));
+  const d=new Date(Y,0,1,12);
+  for(let i=0;i<460;i++,d.setDate(d.getDate()+1)){const x=p(d);if(+x.relatedYear===Y&&x.month===M&&+x.day===D){$("calRes").textContent=d.toLocaleDateString("ko-KR",{year:"numeric",month:"long",day:"numeric",weekday:"long"});return}}
+  $("calRes").textContent="해당하는 날짜가 없습니다 (윤달 여부를 확인하세요)";
+}
+["calY","calM","calD"].forEach(i=>$(i).addEventListener("input",lunar2solar));$("calLeap").addEventListener("change",lunar2solar);lunar2solar();
 
 show(fromHash(),true);
 if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register("sw.js").catch(()=>{});
